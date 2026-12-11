@@ -33,6 +33,7 @@ Tạo script mới dựa trên `scripts/record_ui_archive.py` (giữ nguyên fil
 1. Viết file `narration.json` ánh xạ theo từng phân cảnh trong `chapters.json`. Văn phong tự nhiên, ngắn gọn kiểu giới thiệu sản phẩm (không đọc máy móc tên nút).
 2. Dùng `edge-tts` (Python, giọng `vi-VN-HoaiMyNeural` hoặc `vi-VN-NamMinhNeural`) sinh từng file audio `.mp3` riêng cho từng chapter.
 3. Đo độ dài thực tế từng file audio (dùng `ffprobe` hoặc `mutagen`). Đồng bộ timing giữa video quay và audio (tăng thời gian `hold` khi quay hoặc điều chỉnh tốc độ/đóng băng nhẹ frame tĩnh trong Remotion) để giọng đọc không bị chồng chéo hoặc lệch cảnh.
+4. **Đa ngôn ngữ (Multi-Language Audio cho YouTube):** Chạy `scripts/generate_multilang_dubs.py` sau khi có MP4 cuối để mở rộng lời thoại sang `en` (`en-US-AvaNeural`) và `ja` (`ja-JP-NanamiNeural`), tự điều chỉnh nhẹ `rate` chống tràn cảnh, rồi ghép bằng FFmpeg (`adelay` + `amix` + `atrim`, cộng offset Intro) thành `dub_en.mp3` và `dub_ja.mp3` khớp chính xác tổng thời lượng MP4.
 
 ### Pha 3: Dựng hậu kỳ bằng Remotion (`tools/demo-video/`)
 Khởi tạo project Remotion riêng (tách biệt với code app chính) để nhận `raw.webm`, `events.json`, `chapters.json` và thư mục audio TTS:
@@ -47,8 +48,9 @@ Khởi tạo project Remotion riêng (tách biệt với code app chính) để 
 
 ### Pha 4: Xuất tài nguyên YouTube & README
 Sinh tự động trong cùng thư mục output:
-1. `youtube_chapters.txt`: Format chuẩn YouTube (`00:00 Mở đầu`, `00:12 ...`) để copy dán thẳng vào phần mô tả video.
+1. `youtube_chapters.txt` (cùng `youtube_chapters_en.txt`, `youtube_chapters_ja.txt`): Format chuẩn YouTube (`00:00 Mở đầu`, `00:12 ...`) để copy dán thẳng vào phần mô tả và mục Ngôn ngữ của YouTube Studio.
 2. `thumbnail.png`: Ảnh 1280x720 chụp khoảnh khắc đẹp nhất của Ume Studio (kèm tiêu đề gọn + badge phiên bản) để làm ảnh bìa YouTube và ảnh preview chèn vào `README.md`.
+3. `dub_en.mp3`, `dub_ja.mp3` và `subtitles_vi.srt`, `subtitles_en.srt`, `subtitles_ja.srt`: Track lồng tiếng đa ngôn ngữ và phụ đề chuẩn SRT khớp timeline MP4 cuối để tải lên YouTube Multi-Language Audio / Subtitles.
 
 ## 4. Checklist tự kiểm tra trước khi báo hoàn thành
 - [ ] Video mở đầu mượt, không còn màn hình trắng.

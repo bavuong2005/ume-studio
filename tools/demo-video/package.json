@@ -1,0 +1,21 @@
+{
+  "name": "ume-studio-demo-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion post-production project for Ume Studio v0.1.0 YouTube demo",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render UmeStudioDemo ../../artifacts/demo-gemini/ume-studio-demo-v0.1.0.mp4 --codec=h264 --audio-codec=aac --crf=18",
+    "thumbnail": "remotion still Thumbnail ../../artifacts/demo-gemini/thumbnail.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.286",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.3"
+  }
+}

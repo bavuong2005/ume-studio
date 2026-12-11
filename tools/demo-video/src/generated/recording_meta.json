@@ -1,0 +1,12 @@
+{
+  "version": "v0.1.0",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "trim_start_seconds": 4.406,
+  "raw_duration_seconds": 79.913,
+  "clean_duration_seconds": 75.507,
+  "chapter_count": 7,
+  "event_count": 7
+}

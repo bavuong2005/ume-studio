@@ -1,4 +1,4 @@
-"""Prepare Remotion inputs from artifacts/demo-gemini/ into tools/demo-video/.
+"""Prepare Remotion inputs from artifacts/demo-v0.1.0/ (or DEMO_OUT_DIR) into tools/demo-video/.
 
 - Copies timeline_sync.json, events.json, recording_meta.json into src/generated/
 - Copies audio/*.mp3 and studio_hero_capture.png into public/media/
@@ -8,12 +8,14 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_DIR = ROOT / "artifacts" / "demo-gemini"
+_out_env = os.environ.get("DEMO_OUT_DIR")
+ARTIFACT_DIR = Path(_out_env) if _out_env and Path(_out_env).is_absolute() else ROOT / (_out_env or "artifacts/demo-v0.1.0")
 REMOTION_DIR = ROOT / "tools" / "demo-video"
 GEN_DIR = REMOTION_DIR / "src" / "generated"
 MEDIA_DIR = REMOTION_DIR / "public" / "media"

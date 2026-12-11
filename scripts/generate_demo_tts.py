@@ -1,20 +1,22 @@
 """Phase 2: Generate Vietnamese AI voiceover (Edge-TTS) and sync timeline metadata.
 
-Reads artifacts/demo-gemini/chapters.json and generates:
-  - artifacts/demo-gemini/narration.json
-  - artifacts/demo-gemini/audio/<chapter_id>.mp3
-  - artifacts/demo-gemini/timeline_sync.json
+Reads artifacts/demo-v0.1.0/chapters.json (or DEMO_OUT_DIR) and generates:
+  - narration.json
+  - audio/<chapter_id>.mp3
+  - timeline_sync.json
 """
 from __future__ import annotations
 
 import asyncio
 import json
+import os
 from pathlib import Path
 import edge_tts
 from mutagen.mp3 import MP3
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artifacts" / "demo-gemini"
+_out_env = os.environ.get("DEMO_OUT_DIR")
+OUT = Path(_out_env) if _out_env and Path(_out_env).is_absolute() else ROOT / (_out_env or "artifacts/demo-v0.1.0")
 AUDIO_DIR = OUT / "audio"
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 

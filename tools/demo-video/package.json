@@ -5,8 +5,8 @@
   "description": "Remotion post-production project for Ume Studio v0.1.0 YouTube demo",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render UmeStudioDemo ../../artifacts/demo-gemini/ume-studio-demo-v0.1.0.mp4 --codec=h264 --audio-codec=aac --crf=18",
-    "thumbnail": "remotion still Thumbnail ../../artifacts/demo-gemini/thumbnail.png"
+    "render": "remotion render UmeStudioDemo ../../artifacts/demo-v0.1.0/ume-studio-demo-v0.1.0.mp4 --codec=h264 --audio-codec=aac --crf=18",
+    "thumbnail": "remotion still Thumbnail ../../artifacts/demo-v0.1.0/thumbnail.png"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.286",

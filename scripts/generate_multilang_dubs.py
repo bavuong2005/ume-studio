@@ -1,12 +1,12 @@
 """Generate YouTube Multi-Language Audio dubs (EN, JA), SRT subtitles (VI, EN, JA),
 and translated YouTube chapters without re-rendering the master MP4.
 
-Reads from artifacts/demo-gemini/:
+Reads from artifacts/demo-v0.1.0/ (or DEMO_OUT_DIR):
   - ume-studio-demo-v0.1.0.mp4 (exact target duration via ffprobe)
   - timeline_sync.json
   - recording_meta.json
 
-Outputs to artifacts/demo-gemini/:
+Outputs to artifacts/demo-v0.1.0/ (or DEMO_OUT_DIR):
   - audio_en/<chapter_id>.mp3, audio_ja/<chapter_id>.mp3
   - dub_en.mp3, dub_ja.mp3 (exact duration matching MP4)
   - subtitles_vi.srt, subtitles_en.srt, subtitles_ja.srt
@@ -18,6 +18,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -26,7 +27,8 @@ import edge_tts
 from mutagen.mp3 import MP3
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artifacts" / "demo-gemini"
+_out_env = os.environ.get("DEMO_OUT_DIR")
+OUT = Path(_out_env) if _out_env and Path(_out_env).is_absolute() else ROOT / (_out_env or "artifacts/demo-v0.1.0")
 REMOTION_DIR = ROOT / "tools" / "demo-video"
 
 INTRO_SEC = 2.0

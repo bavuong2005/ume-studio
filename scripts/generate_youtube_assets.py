@@ -1,18 +1,20 @@
 """Phase 4: Generate YouTube chapters and extract verification frames from rendered MP4.
 
-Outputs to artifacts/demo-gemini/:
+Outputs to artifacts/demo-v0.1.0/ (or DEMO_OUT_DIR):
   - youtube_chapters.txt
   - verify_frames/*.png (key timestamps for visual QA)
 """
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artifacts" / "demo-gemini"
+_out_env = os.environ.get("DEMO_OUT_DIR")
+OUT = Path(_out_env) if _out_env and Path(_out_env).is_absolute() else ROOT / (_out_env or "artifacts/demo-v0.1.0")
 REMOTION_DIR = ROOT / "tools" / "demo-video"
 FRAMES_DIR = OUT / "verify_frames"
 FRAMES_DIR.mkdir(parents=True, exist_ok=True)

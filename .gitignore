@@ -1,21 +1,37 @@
+# Secrets & Environment
 .env
-.venv/
-__pycache__/
-*.pyc
-*.gguf
-*.bin
-.DS_Store
-
-.tools/
+.env.*
+!.env.example
 .secrets/
-
-.logs/
-
 config/twitch_bot.json
-artifacts/twitch/
-artifacts/
-
-artifacts/audience/
 config/twitch_audience.json
 
+# Python & Virtual Environments
+.venv/
 .venv-fastapi/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Remotion (tools/demo-video)
+node_modules/
+tools/demo-video/out/
+tools/demo-video/public/*.mp4
+tools/demo-video/public/*.webm
+tools/demo-video/public/*.mp3
+tools/demo-video/public/*.wav
+
+# Models, Artifacts & Media
+*.gguf
+*.bin
+*.mp4
+*.webm
+*.mp3
+*.wav
+artifacts/
+.tools/
+.logs/
+
+# OS
+.DS_Store
+Thumbs.db

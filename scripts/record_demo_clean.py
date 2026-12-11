@@ -1,6 +1,6 @@
 """Record a clean 16:9 master demo video for Ume Studio v0.1.0.
 
-Outputs to artifacts/demo-gemini/:
+Outputs to artifacts/demo-v0.1.0/ (or DEMO_OUT_DIR):
   - raw.webm
   - chapters.json
   - events.json
@@ -22,7 +22,8 @@ import httpx
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artifacts" / "demo-gemini"
+_out_env = os.environ.get("DEMO_OUT_DIR")
+OUT = Path(_out_env) if _out_env and Path(_out_env).is_absolute() else ROOT / (_out_env or "artifacts/demo-v0.1.0")
 OUT.mkdir(parents=True, exist_ok=True)
 
 VIEWPORT = {"width": 1440, "height": 810}  # Exact 16:9

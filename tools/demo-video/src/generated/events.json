@@ -1,7 +1,7 @@
 [
   {
-    "time_sec": 2.51,
-    "x": 1198.2,
+    "time_sec": 2.329,
+    "x": 1197.3,
     "y": 456.8,
     "action": "click",
     "selector": "#try-vivi",
@@ -9,7 +9,7 @@
     "duration_sec": 3.2
   },
   {
-    "time_sec": 14.273,
+    "time_sec": 13.391,
     "x": 917.4,
     "y": 247.1,
     "action": "click",
@@ -18,7 +18,7 @@
     "duration_sec": 5.5
   },
   {
-    "time_sec": 16.271,
+    "time_sec": 15.266,
     "x": 917.4,
     "y": 247.1,
     "action": "drag",
@@ -27,26 +27,26 @@
     "duration_sec": 2.6
   },
   {
-    "time_sec": 35.932,
+    "time_sec": 31.297,
     "x": 134.0,
-    "y": 445.7,
+    "y": 444.7,
     "action": "click",
     "selector": "#chat-controls details:first-of-type > summary",
     "zoom_scale": 1.18,
     "duration_sec": 2.4
   },
   {
-    "time_sec": 41.48,
-    "x": 394.0,
-    "y": 566.0,
+    "time_sec": 35.704,
+    "x": 395.9,
+    "y": 565.5,
     "action": "click",
     "selector": "#chat-send",
     "zoom_scale": 1.22,
     "duration_sec": 4.5
   },
   {
-    "time_sec": 55.878,
-    "x": 739.0,
+    "time_sec": 47.813,
+    "x": 742.8,
     "y": 131.3,
     "action": "click",
     "selector": "#va-start",
@@ -54,9 +54,9 @@
     "duration_sec": 4.0
   },
   {
-    "time_sec": 70.26,
-    "x": 1039.5,
-    "y": 735.3,
+    "time_sec": 59.391,
+    "x": 1040.1,
+    "y": 733.8,
     "action": "click",
     "selector": "#tw-preview",
     "zoom_scale": 1.2,

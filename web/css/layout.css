@@ -1,0 +1,1665 @@
+/* Keep sidebar growth inside its own scrollport, in both palettes. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body>header {
+  flex: 0 0 auto;
+}
+
+html[data-theme] .layout {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+html[data-theme] #sidebar,
+html[data-theme] main {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+html[data-theme] main {
+  height: 100%;
+  margin: 0 auto;
+}
+
+html[data-theme] #sidebar {
+  height: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  html[data-theme] .layout {
+    grid-template-columns: minmax(140px, 35%) minmax(0, 1fr);
+  }
+
+  html[data-theme] body.sidebar-collapsed .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The topbar toggle uses the original splash in Pastel, the Midnight palette. */
+#theme-switch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap
+}
+
+html[data-theme] #theme-toggle {
+  display: block;
+  margin: 0;
+  width: 76px;
+  height: 38px;
+  flex: 0 0 76px
+}
+
+#theme-toggle::part(switch) {
+  transform: scale(.7);
+  transform-origin: top left
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .slider-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .slider-heading sakuga-tooltip {
+  margin: 0;
+  flex: 0 0 auto
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar sakuga-slider {
+  --sk-slider-width: 100%;
+  width: calc(100% - 24px);
+  margin: 34px 12px 12px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .hero>.row>b {
+  display: none
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .os-titlebar>span:first-child {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0
+}
+
+@media(max-width:640px) {
+  header {
+    flex-wrap: wrap
+  }
+
+  #theme-switch {
+    font-size: 9px;
+    gap: 4px
+  }
+
+  html[data-theme] #sidebar {
+    padding: 12px 8px
+  }
+
+  html[data-theme] #sidebar-controls details {
+    padding: 8px
+  }
+
+  #sidebar summary {
+    overflow-wrap: anywhere
+  }
+
+  #sidebar .slider-heading {
+    font-size: 11px
+  }
+}
+
+.slider-heading>span {
+  min-width: 0;
+  overflow-wrap: anywhere
+}
+
+/* Pastel desktop: crisp window geometry, soft controls, deeper hard shadows. */
+:is([data-theme="light"], [data-theme="dark"]) {
+  --sk-sh: 5px 6px 0 #3b235a;
+  --sk-btn-sh: var(--sk-sh);
+  --sk-alt-sh: 4px 5px 0 #3b235a;
+  --sk-r: 3px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) body {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  font-weight: 400
+}
+
+:is([data-theme="light"], [data-theme="dark"]) h1,
+:is([data-theme="light"], [data-theme="dark"]) h2,
+:is([data-theme="light"], [data-theme="dark"]) header strong,
+:is([data-theme="light"], [data-theme="dark"]) .os-titlebar {
+  font-family: 'Space Grotesk', 'Be Vietnam Pro', sans-serif
+}
+
+:is([data-theme="light"], [data-theme="dark"]) h1 {
+  font-weight: 700;
+  letter-spacing: -.045em
+}
+
+:is([data-theme="light"], [data-theme="dark"]) article,
+:is([data-theme="light"], [data-theme="dark"]) details {
+  border-radius: 0;
+  box-shadow: 7px 8px 0 var(--shadow-hard)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar-controls details {
+  border-radius: 0;
+  box-shadow: 4px 5px 0 var(--shadow-hard)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .os-titlebar,
+:is([data-theme="light"], [data-theme="dark"]) summary {
+  border-radius: 0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .metric,
+:is([data-theme="light"], [data-theme="dark"]) pre {
+  border-radius: 0;
+  box-shadow: 4px 5px 0 var(--shadow-hard)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) sakuga-button::part(button) {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  border-radius: 5px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) sakuga-radio,
+:is([data-theme="light"], [data-theme="dark"]) sakuga-tabs,
+:is([data-theme="light"], [data-theme="dark"]) sakuga-checkbox {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif
+}
+
+:is([data-theme="light"], [data-theme="dark"]) textarea {
+  border-radius: 3px;
+  box-shadow: 4px 5px 0 var(--shadow-hard);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif
+}
+
+:is([data-theme="light"], [data-theme="dark"]) textarea[data-bind="chat.draft"] {
+  transform-origin: 50% 50%
+}
+
+/* No detached focus ring: focus only tints the existing border. */
+:is([data-theme="light"], [data-theme="dark"]) :is(textarea, input):focus,
+:is([data-theme="light"], [data-theme="dark"]) :is(textarea, input):focus-visible {
+  outline: none;
+  border-color: var(--accent-pink)
+}
+
+/* Ambient wallpaper sits under every control, never intercepting input. */
+:is([data-theme="light"], [data-theme="dark"]) body {
+  background: #bca0ed;
+  background-image: none
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .layout {
+  z-index: 1
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar {
+  background-color: #efe6fff2;
+  background-image: radial-gradient(#937cb047 .8px, transparent .8px), linear-gradient(105deg, #faf6eb55, transparent 65%);
+  background-size: 12px 12px, 100% 100%;
+  box-shadow: 6px 0 0 #3b235a15
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar>p {
+  padding: 0px 0 16px;
+  border-top: 3px double #937cb0;
+  border-bottom: 1px dashed #937cb0;
+  font-weight: 500
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar nav {
+  border-bottom: 1px dashed #937cb0;
+  margin-bottom: 18px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) header {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, #c7a8ff20 6px 7px)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .os-titlebar {
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px, #faf6eb1f 5px 6px)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #task-progress {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  border-radius: 0;
+  box-shadow: 7px 8px 0 var(--shadow-hard)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #task-label {
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.8
+}
+
+@media(prefers-reduced-motion:reduce) {}
+
+
+
+#hero-preview {
+  min-height: 5.2em;
+  max-width: 65%;
+  line-height: 1.8
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .pastel-hero {
+  overflow: visible
+}
+
+@media(max-width:640px) {
+  #hero-preview {
+    max-width: 100%
+  }
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar,
+:is([data-theme="light"], [data-theme="dark"]) main {
+  scrollbar-color: #9370c8 #e9ddff;
+  scrollbar-width: thin
+}
+
+:is([data-theme="light"], [data-theme="dark"]) ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) ::-webkit-scrollbar-track {
+  background: #e9ddff;
+  border-left: 1px solid #937cb0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) ::-webkit-scrollbar-thumb {
+  background: #b18be7;
+  border: 2px solid #e9ddff;
+  border-radius: 2px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) ::-webkit-scrollbar-thumb:hover {
+  background: #9370c8
+}
+
+canvas.sakuga-fx {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  pointer-events: none !important
+}
+
+/* The skyline belongs behind the application, with no input hit area. */
+#pastel-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0
+}
+
+.app-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  --icon-line: var(--accent);
+  --icon-paper: var(--surface);
+  --icon-star: var(--accent)
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .app-icon {
+  --icon-line: #3b235a;
+  --icon-paper: #faf6eb;
+  --icon-star: #f2a2c6
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar nav {
+  padding-top: 14px;
+  padding-bottom: 8px
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #pastel-workspace::part(group) {
+  padding: 5px 2px 4px
+}
+
+.skyline-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px dashed var(--ink-muted);
+  font-size: 12px
+}
+
+.skyline-control input {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  flex: 0 0 34px;
+  margin: 0;
+  border: 2px solid var(--sk-ink);
+  border-radius: 12px;
+  background: var(--sk-card);
+  box-shadow: 2px 2px 0 var(--sk-ink);
+  cursor: pointer;
+  position: relative
+}
+
+.skyline-control input::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: var(--sk-ink);
+  transition: transform .2s
+}
+
+.skyline-control input:checked {
+  background: var(--sk-pri)
+}
+
+.skyline-control input:checked::after {
+  transform: translateX(14px)
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .skyline-control input::after {
+    transition: none
+  }
+}
+
+:is([data-theme="dark"]) #sidebar>p {
+  border-top: 0
+}
+
+:is([data-theme="dark"]) #sidebar nav {
+  border-bottom: 0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-expression {
+  font-family: "Cambria Math", "STIX Two Math", serif;
+  line-height: 1.8
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: normal;
+  margin: 12px 0;
+  font-size: 1.05em
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-underbrace {
+  display: inline-grid;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 .12em
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-underbrace-content {
+  padding: 0 .08em;
+  border-bottom: 1px solid currentColor;
+  white-space: nowrap
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-underbrace-label {
+  font-size: .72em;
+  line-height: 1.2;
+  white-space: nowrap
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-fraction {
+  display: inline-grid;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.1;
+  margin: 0 .12em
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-numerator {
+  border-bottom: 1px solid currentColor;
+  padding: 0 .12em
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .math-denominator {
+  font-size: .86em;
+  padding: 0 .12em
+}
+
+/* Keep separator rhythm identical in both themes. */
+:is([data-theme="light"], [data-theme="dark"]) #sidebar>p {
+  border-top: 0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #sidebar nav {
+  border-bottom: 0
+}
+
+/* ---- GPU status badge (replaces the large notice banner) ---- */
+.gpu-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 2px solid var(--ink-border, currentColor);
+  border-radius: 999px;
+  background: var(--bg-surface-alt, transparent);
+  color: var(--ink-primary, inherit);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap
+}
+
+.gpu-badge+#theme-switch {
+  margin-left: 16px
+}
+
+.gpu-badge i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9a8fb0;
+  flex: 0 0 9px
+}
+
+.gpu-badge[data-state="ready"] i {
+  background: #3fbf7f
+}
+
+.gpu-badge[data-state="waking"] i {
+  background: #f2b84b;
+  animation: gpu-pulse 1s ease-in-out infinite
+}
+
+.gpu-badge[data-state="unavailable"] i {
+  background: #e5566d
+}
+
+@keyframes gpu-pulse {
+  50% {
+    opacity: .35
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .gpu-badge[data-state="waking"] i {
+    animation: none
+  }
+}
+
+@media(max-width:640px) {
+  .gpu-badge {
+    font-size: 10px;
+    padding: 3px 8px
+  }
+}
+
+/* The notice text stays for screen readers/tests; the toast is the visible feedback. */
+html[data-theme] main #notice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap
+}
+
+/* ---- Compact forms: short fields share rows, long fields stay full width ---- */
+#tw-config,
+#va-personas,
+#va-cost {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 16px;
+  align-items: start
+}
+
+#tw-config>*,
+#va-personas>*,
+#va-cost>* {
+  min-width: 0
+}
+
+#tw-config>:not(label),
+#va-personas>:not(label),
+#va-cost>:not(label),
+:is(#tw-config, #va-personas, #va-cost)>label:is(:has(>textarea), :has(>sakuga-checkbox), :has(>sakuga-toggle), :has(>.slider-heading)) {
+  grid-column: 1 / -1
+}
+
+:is([data-theme="light"], [data-theme="dark"]) :is(#tw-config, #va-personas, #va-cost)>label {
+  margin: 0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) :is(#tw-config, #va-personas, #va-cost) sakuga-input {
+  margin: 6px 0 0
+}
+
+:is(#tw-config, #va-personas, #va-cost) textarea {
+  min-height: 76px;
+  height: 84px
+}
+
+#tw-config textarea[data-path$="channel_context"] {
+  height: 110px
+}
+
+/* Checkbox: box on the left, text right next to it, always on one line. */
+:is([data-theme="light"], [data-theme="dark"]) label:has(>sakuga-checkbox) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) label:has(>sakuga-checkbox)>sakuga-checkbox {
+  order: -1;
+  margin: 0;
+  flex: 0 0 auto
+}
+
+:is([data-theme="light"], [data-theme="dark"]) :is(#tw-config, #va-personas, #va-cost)>label:has(>sakuga-checkbox) {
+  display: flex
+}
+
+/* Toggle: label and switch on one row; margin keeps room for the splash drawing. */
+:is([data-theme="light"], [data-theme="dark"]) label:has(>sakuga-toggle) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 560px;
+  margin: 4px 0
+}
+
+:is([data-theme="light"], [data-theme="dark"]) label:has(>sakuga-toggle)>sakuga-toggle {
+  display: block;
+  flex: 0 0 auto;
+  margin: 10px 22px 10px 0
+}
+
+:is(#tw-config, #va-personas, #va-cost) sakuga-input {
+  --sk-input-width: 100%
+}
+
+/* GPU state is shown by the header badge; this node only feeds tests/assistive state. */
+#gpu-status {
+  display: none
+}
+
+
+/* ---- Markdown inside chat replies ---- */
+.message em {
+  font-style: italic;
+  font-synthesis: style
+}
+
+:is([data-theme="light"]) .message em {
+  color: #5b3a8c
+}
+
+:is([data-theme="dark"]) .message em {
+  color: #e3d4ff
+}
+
+.message :is(ul, ol) {
+  margin: 6px 0;
+  padding-left: 1.5em
+}
+
+.message li {
+  margin: 3px 0;
+  white-space: normal
+}
+
+.message blockquote {
+  margin: 8px 0;
+  padding: 2px 12px;
+  border-left: 3px solid var(--ink-border, currentColor)
+}
+
+.message hr {
+  border: 0;
+  border-top: 1px dashed var(--ink-border, currentColor);
+  margin: 10px 0
+}
+
+.message :not(pre)>code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink-border, #888) 22%, transparent)
+}
+
+/* ---- Unified compact header matching Landing Page + sidebar collapse button inside sidebar ---- */
+html[data-theme] body:not(.landing-page)>header {
+  min-height: 39px;
+  padding: 3px 18px;
+  gap: 14px;
+}
+
+html[data-theme] body:not(.landing-page)>header .app-brand {
+  font-family: 'Silkscreen', 'Space Grotesk', monospace;
+  font-size: 18px;
+  letter-spacing: .02em;
+}
+
+html[data-theme] body:not(.landing-page)>header .app-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+html[data-theme] body:not(.landing-page)>header #theme-toggle {
+  width: 60px;
+  height: 30px;
+  flex: 0 0 60px;
+}
+
+html[data-theme] body:not(.landing-page)>header #theme-toggle::part(switch) {
+  transform: scale(.56);
+  transform-origin: top left;
+}
+
+html[data-theme] body:not(.landing-page)>header #nav-open-landing::part(button) {
+  min-width: 126px;
+  padding: 4px 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+html[data-theme] body:not(.landing-page)>header .gpu-badge {
+  padding: 2px 10px;
+  font-size: 11px;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 12px;
+  border-bottom: 1px dashed var(--ink-muted);
+}
+
+.sidebar-top>p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+#sidebar-toggle {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-window);
+  color: var(--ink-primary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.sidebar-collapsed #sidebar {
+  display: block;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+
+body.sidebar-collapsed #sidebar>*:not(.sidebar-top),
+body.sidebar-collapsed .sidebar-top>p {
+  display: none;
+}
+
+body.sidebar-collapsed #sidebar-toggle {
+  position: fixed;
+  left: 5px;
+  top: 76px;
+  z-index: 15;
+}
+
+@keyframes gpu-badge-drop {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  70% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+html[data-theme] body:not(.landing-page)>header .gpu-badge {
+  animation: gpu-badge-drop .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] body:not(.landing-page)>header .gpu-badge {
+    animation: none;
+  }
+}
+
+/* ---- Chat alignment: avatar column on the left, names & text aligned on the right ---- */
+:is([data-theme="light"], [data-theme="dark"]) #messages .message.message-vivi {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-left: 8px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message:not(.message-vivi) {
+  padding-left: 60px;
+}
+
+.message-vivi-col>b {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+/* ---- #3 New chat message pop-in ---- */
+@keyframes msg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#messages .message {
+  animation: msg-pop .22s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* ---- #2 Smooth sidebar collapse/expand ---- */
+html[data-theme] .layout {
+  transition: grid-template-columns .24s cubic-bezier(.22, 1, .36, 1);
+}
+
+html[data-theme] #sidebar {
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1, .36, 1), background-color .22s ease, border-color .22s ease;
+}
+
+body.sidebar-collapsed #sidebar>*:not(.sidebar-top) {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+body.sidebar-collapsed #sidebar-toggle {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* ---- #4 Smooth <details> open ---- */
+@keyframes details-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+details[open]> :not(summary) {
+  animation: details-open .2s ease-out;
+}
+
+/* ---- #5 Virtual Audience tabpanel switch ---- */
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[role="tabpanel"]:not([hidden]) {
+  animation: tab-in .2s ease-out;
+}
+
+/* ---- #7 Smooth Light/Dark theme color transitions ---- */
+body,
+header,
+article,
+details,
+.os-titlebar,
+.metric,
+.vivi-avatar,
+footer {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #messages .message,
+  details[open]> :not(summary),
+  [role="tabpanel"]:not([hidden]) {
+    animation: none;
+  }
+
+  html[data-theme] .layout,
+  html[data-theme] #sidebar,
+  body,
+  header,
+  article,
+  details,
+  .os-titlebar,
+  .metric,
+  .vivi-avatar,
+  footer {
+    transition: none;
+  }
+}
+
+/* ---- Unified framed avatar + identical Bạn/Vivi author badges ---- */
+html[data-theme] .vivi-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 2px solid #3B235A;
+  background: #EFE6FF;
+  box-shadow: 3px 3px 0 #3B235A;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+html[data-theme="dark"] .vivi-avatar {
+  background: #3C2D61;
+  border-color: #E2D4FF;
+  box-shadow: 3px 3px 0 #7859B8;
+}
+
+html[data-theme] .vivi-avatar.vivi-avatar--lg {
+  width: 48px;
+  height: 48px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-left: 8px;
+}
+
+.message-col {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message .msg-author {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin: 0 0 6px;
+}
+
+/* ---- Studio Chat messages styled to match Landing Page CHAT · VIVI cards ---- */
+:is([data-theme="light"], [data-theme="dark"]) #messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px;
+  margin: 0;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-window);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message .vivi-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message .msg-author {
+  display: inline-block;
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border: 1px solid var(--ink-border);
+  border-radius: 0;
+  background: var(--bg-surface-alt);
+  color: var(--ink-muted);
+  margin: 0 0 6px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message-col>div>p:first-child {
+  margin-top: 0;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #messages .message-col>div>p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Proportionate form toggles & checkboxes (matches 13px labels) ---- */
+html[data-theme] main label:has(>sakuga-toggle)>sakuga-toggle {
+  width: 68px;
+  height: 34px;
+  flex: 0 0 68px;
+  margin: 4px 12px 4px 0;
+}
+
+html[data-theme] main sakuga-toggle::part(switch) {
+  transform: scale(.62);
+  transform-origin: top left;
+}
+
+html[data-theme] sakuga-checkbox::part(box) {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+/* ---- Compact 2-column Twitch Bot workspace ---- */
+.tw-header {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tw-header h1 {
+  margin: 0;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #tw-metrics .metric {
+  min-height: 0;
+  padding: 12px 16px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) #tw-metrics .metric b {
+  margin-bottom: 4px;
+}
+
+.tw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.tw-col-main,
+.tw-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tw-col-main details,
+.tw-col-side details,
+.tw-launch-card {
+  margin: 0;
+}
+
+/* Put Persona and Channel FAQ side-by-side in 2 columns */
+#tw-config>label:has(>textarea[data-path$="persona"]),
+#tw-config>label:has(>textarea[data-path$="channel_context"]) {
+  grid-column: span 1;
+}
+
+#tw-config {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#tw-config textarea {
+  height: 92px;
+}
+
+#tw-config textarea[data-path$="blocked_terms"] {
+  height: 70px;
+  min-height: 64px;
+}
+
+#tw-stats {
+  max-height: 220px;
+  overflow: auto;
+  margin: 12px 0 6px;
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .tw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  #tw-config {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Ultra-compact Twitch Bot: single status strip + 12-col tight form ---- */
+.tw-status-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.tw-status-strip #tw-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .tw-status-strip #tw-metrics .metric {
+  min-height: 0;
+  min-width: 96px;
+  padding: 8px 14px;
+  margin: 0;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) .tw-status-strip #tw-status {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+}
+
+#tw-config {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+#tw-config>label:has(>sakuga-input[data-bind$="channel"]),
+#tw-config>label:has(>sakuga-input[data-bind$="command"]),
+#tw-config>label:has(>textarea[data-path$="persona"]),
+#tw-config>label:has(>textarea[data-path$="channel_context"]) {
+  grid-column: span 6;
+}
+
+#tw-config>label:has(>textarea[data-path$="blocked_terms"]) {
+  grid-column: span 4;
+}
+
+#tw-config>label:has(>input[data-path$="max_tokens"]) {
+  grid-column: span 3;
+}
+
+#tw-config>label:has(>sakuga-toggle) {
+  grid-column: span 5;
+  align-self: center;
+}
+
+#tw-config>label:has(>input[data-path$="global_cooldown"]),
+#tw-config>label:has(>input[data-path$="user_cooldown"]),
+#tw-config>label:has(>input[data-path$="max_hourly"]),
+#tw-config>label:has(>input[data-path$="max_session"]) {
+  grid-column: span 3;
+}
+
+#tw-config textarea[data-path$="blocked_terms"] {
+  height: 76px;
+}
+
+@media (max-width: 1000px) {
+  .tw-status-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  #tw-config {
+    grid-template-columns: 1fr;
+  }
+
+  #tw-config>label {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* ---- Straight-aligned Twitch form + "?" hover tooltips ---- */
+.field-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-border);
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: help;
+  flex: 0 0 16px;
+}
+
+.field-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 230px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-window);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 40;
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+.field-tip:hover::after,
+.field-tip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#tw-config>label:has(>sakuga-checkbox),
+#tw-config>label:has(>sakuga-toggle) {
+  grid-column: span 6;
+  align-self: center;
+}
+
+#tw-config>label:has(>textarea[data-path$="blocked_terms"]) {
+  grid-column: 1 / -1;
+}
+
+.tw-nums {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+}
+
+.tw-nums>label {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .tw-nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Sidebar primary AI Chatbot + collapsible Advanced Livestream group ---- */
+#sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#sidebar nav button[data-workspace] {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  border: 2px solid var(--ink-border);
+  border-radius: 5px;
+  background: var(--bg-window);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  cursor: pointer;
+}
+
+#sidebar nav button[data-workspace][aria-pressed="true"] {
+  background: var(--accent-pink);
+  color: #241B35;
+}
+
+#sidebar .sidebar-advanced {
+  margin: 4px 0 0;
+  padding: 8px;
+  box-shadow: 3px 4px 0 var(--shadow-hard);
+}
+
+#sidebar .sidebar-advanced>summary {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 8px;
+}
+
+#sidebar .advanced-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ---- Collapsible Hero titlebar button & Vivi Companion Widget ---- */
+.hero-min-btn {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink-border);
+  border-radius: 4px;
+  background: var(--bg-window);
+  color: var(--ink-primary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hero.is-collapsed {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-bottom: 0 !important;
+}
+
+.hero.is-collapsed> :not(.os-titlebar) {
+  display: none !important;
+}
+
+.hero.is-collapsed>.os-titlebar {
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.vivi-companion {
+  position: absolute;
+  left: 46%;
+  right: 24px;
+  top: 62px;
+  bottom: 6px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 18px;
+  z-index: 2;
+}
+
+.vivi-bubble-stack {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 6px 10px 2px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
+@keyframes vivi-bubble-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vivi-bubble {
+  position: relative;
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 2px solid var(--ink-border);
+  border-radius: 12px;
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  animation: vivi-bubble-pop .24s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.vivi-companion-btn {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+html[data-theme] .vivi-companion-av {
+  width: 210px;
+  height: 210px;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 #3B235A;
+  animation: vivi-float 3.2s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .vivi-companion-av {
+  box-shadow: 6px 6px 0 #7859B8;
+}
+
+html[data-theme] .vivi-companion-av.is-thinking {
+  animation: vivi-think-bob 1.2s ease-in-out infinite;
+}
+
+@keyframes vivi-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .vivi-companion-av {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .vivi-companion {
+    position: static;
+    transform: none;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    max-width: 100%;
+    margin-top: 14px;
+  }
+
+  html[data-theme] .vivi-companion-av {
+    width: 72px;
+    height: 72px;
+  }
+}
+/* ---- Vivi interactive avatar cursor, drag safety & smart floating reaction bubble ---- */
+.vivi-avatar:has(img[src*="vivi-"]) {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.vivi-avatar:has(img[src*="vivi-"]) img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.vivi-avatar.is-grabbing {
+  cursor: grabbing;
+  animation: none !important;
+}
+
+.vivi-react-pop {
+  position: fixed;
+  z-index: 60;
+  max-width: 250px;
+  padding: 7px 11px;
+  border: 2px solid var(--ink-border);
+  border-radius: 10px;
+  background: var(--bg-window);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(.94);
+  transition: opacity .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+.vivi-react-pop.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivi-react-pop {
+    transition: none;
+  }
+}
+
+/* ---- 3D perspective for Vivi Drag-to-Flip ---- */
+.vivi-companion-btn,
+.message-row,
+.vivi-preview-row {
+  perspective: 700px;
+}
+
+.vivi-avatar:has(img[src*="vivi-"]) {
+  transform-style: preserve-3d;
+}
+
+/* Keep float on parent button so inline rotateY flip on .vivi-companion-av is never overridden */
+.vivi-companion-btn {
+  animation: vivi-float 3.2s ease-in-out infinite;
+}
+
+html[data-theme] .vivi-companion-av:not(.is-thinking) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivi-companion-btn {
+    animation: none;
+  }
+}
+
+/* Bigger, chunkier Vivi speech bubbles (max 4 visible) */
+.vivi-bubble-stack {
+  gap: 12px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+.vivi-bubble {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+}
+
+/* Keep Vivi companion wrapper button completely transparent in both Light & Dark */
+html[data-theme] button.vivi-companion-btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* ---- Language Switcher (VI · JP · EN) on Topbar ---- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--ink-border);
+  border-radius: 999px;
+  background: var(--bg-surface-alt);
+  padding: 2px;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+html[data-theme] .lang-switch button {
+  padding: 2px 7px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  box-shadow: none !important;
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+html[data-theme] .lang-switch button[aria-pressed="true"] {
+  background: var(--accent-pink);
+  color: #241B35;
+}
+
+/* ---- Japanese Pastel OS Typography (DotGothic16 + Zen Maru Gothic) ---- */
+html[lang="ja"] body,
+html[lang="ja"] p,
+html[lang="ja"] label,
+html[lang="ja"] button,
+html[lang="ja"] input,
+html[lang="ja"] textarea,
+html[lang="ja"] .landing-desc,
+html[lang="ja"] .feature-card p,
+html[lang="ja"] .vivi-msg,
+html[lang="ja"] .vivi-bubble,
+html[lang="ja"] .vivi-react-pop {
+  font-family: 'Zen Maru Gothic', 'Nunito', 'Be Vietnam Pro', sans-serif;
+}
+
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] .landing-title,
+html[lang="ja"] .feature-card h2 {
+  font-family: 'Zen Maru Gothic', 'Chakra Petch', sans-serif;
+  font-weight: 700;
+}
+
+html[lang="ja"] .os-titlebar,
+html[lang="ja"] .landing-badge,
+html[lang="ja"] .vivi-msg-role,
+html[lang="ja"] .msg-author,
+html[lang="ja"] .taskbar-brand,
+html[lang="ja"] .gpu-badge {
+  font-family: 'DotGothic16', 'Silkscreen', monospace;
+}
+
+/* Keep lang-switch + theme-switch grouped flush right on /studio header */
+.lang-switch + #theme-switch {
+  margin-left: 0;
+}
+
+/* Keep .chat-hearts uniform across VI / JP / EN */
+html[lang] .chat-hearts {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif !important;
+  font-size: 13px;
+}
+
+/* Pull Background FX label right next to the toggle in Sidebar */
+html[data-theme] #sidebar label.skyline-control {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+html[data-theme] #sidebar label.skyline-control > sakuga-toggle {
+  width: 62px;
+  height: 32px;
+  flex: 0 0 62px;
+  margin: 0;
+}
+
+html[data-theme] #sidebar label.skyline-control > sakuga-toggle::part(switch) {
+  transform: scale(.58);
+  transform-origin: top left;
+}

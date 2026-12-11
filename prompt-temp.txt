@@ -1,0 +1,21 @@
+Tôi test dự án tôi làm ra, hiện tại đã biết là:
+
+Request URL: https://c5-app-074.onrender.com/api/v1/conversations/messages
+Payload: {"question":"Bơi được không","conversation_id":"e723b38a-907d-4996-b63c-1ece7a1a03b1","images":[]}
+Phải hỏi các câu liên quan tới dân cư thì mới được không là guardrails sẽ lọc bỏ câu hỏi không liên quan Mục tiêu của tôi là tiêu tốn hết lượt request per day để xem có bao nhiêu lượt
+Config hiện tại:
+
+================= CẤU HÌNH =================
+API_URL = "https://c5-app-074.onrender.com/api/v1/conversations/messages" HEADERS = { "Content-Type": "application/json", "Cookie": "es_anon=2S7wYBI9JlRibmIpgW7Ckg; es_session=hA7Ls3Q4JYPjbWGMlf_tJxA8dGOOyEJAPT4bvrm0-EM", "Origin": "https://c5-app-t020.estatesmart.online", "Referer": "https://c5-app-t020.estatesmart.online/chat", }
+
+Chỉ cần vài câu mẫu, tool sẽ tự lặp vòng tròn
+PROMPTS = [ "Tôi muốn mở quán cà phê F&B tại khu vực Cầu Giấy, ngân sách khoảng {budget} triệu/tháng, diện tích tầm {area}m2, cần lưu ý giấy phép gì?", "Tư vấn giúp mình mặt bằng kinh doanh thời trang ở quận Đống Đa, tầm giá {budget} triệu, diện tích {area}m2.", "Mình cần tìm mặt bằng mở cửa hàng thú cưng tại Hà Nội, ngân sách {budget} triệu, rộng khoảng {area}m2, khu nào phù hợp?", "Tôi định thuê văn phòng khoảng {area}m2 với ngân sách {budget} triệu/tháng ở khu Ba Đình, cần xem xét yếu tố gì?", ]
+
+TOTAL_REQUESTS = 0 # Đặt = 0 nếu muốn chạy VÔ HẠN đến khi sập / hết key CONCURRENCY = 1 # Số request bắn cùng 1 thời điểm (tăng dần để tìm ngưỡng gãy) DELAY_SECONDS = 1.5 # Nghỉ giữa các request trong mỗi worker (0 = bắn tối đa) TIMEOUT_SECONDS = 30.0 # Quá thời gian này tính là Timeout
+
+Tự dừng nếu lỗi liên tiếp N lần (tránh chạy vô nghĩa khi web đã sập hẳn hoặc key đã hết)
+Đặt = 0 nếu muốn ép chạy hết TOTAL_REQUESTS bất chấp lỗi
+STOP_AFTER_CONSECUTIVE_FAILS = 10
+
+============================================
+Sửa sao?

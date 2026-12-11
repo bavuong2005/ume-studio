@@ -1,0 +1,58 @@
+/* Typography roles are opt-in to Pastel OS. Typography shared by the light and dark palettes. */
+:is([data-theme="light"],[data-theme="dark"]) {
+  --font-pixel: 'Silkscreen', 'JetBrains Mono', monospace;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+:is([data-theme="light"],[data-theme="dark"]) body,
+:is([data-theme="light"],[data-theme="dark"]) :is(button,input,textarea,select,summary,label,p,small,li,dt,dd,th,td,output),
+:is([data-theme="light"],[data-theme="dark"]) :is(sakuga-button,sakuga-radio,sakuga-tabs,sakuga-checkbox,sakuga-input,sakuga-tooltip,sakuga-toast,sakuga-progress),
+:is([data-theme="light"],[data-theme="dark"]) #task-progress,
+:is([data-theme="light"],[data-theme="dark"]) #task-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+:is([data-theme="light"],[data-theme="dark"]) :is(h1,.hero h1) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+/* Only ASCII labels are assigned this role; never match arbitrary headings. */
+:is([data-theme="light"],[data-theme="dark"]) header strong,
+:is([data-theme="light"],[data-theme="dark"]) #theme-switch>span,
+:is([data-theme="light"],[data-theme="dark"]) .os-titlebar,
+:is([data-theme="light"],[data-theme="dark"]) .os-titlebar>span,
+:is([data-theme="light"],[data-theme="dark"]) .hero>small,
+:is([data-theme="light"],[data-theme="dark"]) #sidebar>p:first-child {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+:is([data-theme="light"],[data-theme="dark"]) sakuga-button::part(button),
+:is([data-theme="light"],[data-theme="dark"]) sakuga-input::part(input),
+:is([data-theme="light"],[data-theme="dark"]) sakuga-tabs::part(tab),
+:is([data-theme="light"],[data-theme="dark"]) sakuga-tooltip::part(button),
+:is([data-theme="light"],[data-theme="dark"]) sakuga-tooltip::part(tip) {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-style: normal;
+}
+:is([data-theme="light"],[data-theme="dark"]) .message :is(strong,b) {
+  font-family: var(--font-body);
+  font-weight: 800;
+  background: #EFE6FF;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+:is([data-theme="light"],[data-theme="dark"]) :is(pre,code),
+:is([data-theme="light"],[data-theme="dark"]) :is(pre,code) * {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+@media(max-width:640px){
+  :is([data-theme="light"],[data-theme="dark"]) header strong,
+  :is([data-theme="light"],[data-theme="dark"]) #theme-switch>span {font-size:11px;}
+}

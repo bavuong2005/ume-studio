@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ume Studio — Local AI &amp; Livestream Workspace</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preload" as="image" href="/static/assets/vivi-idle.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-thinking.webp">
+    <link rel="preload" as="image" href="/static/assets/user-npc.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-happy.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-dizzy.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-angry.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-panic.webp">
+    <script>try { let t = localStorage.getItem('ui_theme'); if (t === 'hacker' || t === 'pastel-os') t = 'light'; if (t !== 'dark') t = 'light'; localStorage.setItem('ui_theme', t); document.documentElement.dataset.theme = t } catch { document.documentElement.dataset.theme = 'light' }</script>
+    <link rel="stylesheet" href="/static/css/fonts.css?v=20261210-land287">
+    <link rel="stylesheet" href="/static/css/base.css?v=20261210-land287">
+    <link rel="stylesheet" href="/static/css/theme-pastel.css?v=20261210-land287">
+    <link rel="stylesheet" href="/static/css/layout.css?v=20261210-land287">
+    <link id="pastel-google-fonts"
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=DotGothic16&amp;family=JetBrains+Mono:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Silkscreen:wght@400;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/typography-pastel.css?v=20261210-land287">
+    <link rel="stylesheet" href="/static/css/theme-midnight.css?v=20261210-land287">
+    <link rel="stylesheet" href="/static/css/landing.css?v=20261210-land287">
+</head>
+
+<body class="landing-page" id="top">
+    <header class="landing-header">
+        <a href="#top" class="app-brand landing-brand">
+            <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="5" y="10" width="50" height="38" rx="8" fill="var(--icon-paper)" stroke="var(--icon-line)"
+                    stroke-width="4" />
+                <path d="m16 23 8 7-8 7m14 0h10M24 49v7m-8 1h28" fill="none" stroke="var(--icon-line)" stroke-width="4"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="m51 2 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="var(--icon-star)" stroke="var(--icon-line)"
+                    stroke-width="2" />
+            </svg>
+            <strong>UME STUDIO</strong>
+        </a>
+
+        <div class="landing-header-right">
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button type="button" data-lang="vi" data-dual="skip" aria-pressed="true">VI</button>
+                <button type="button" data-lang="ja" data-dual="skip" aria-pressed="false">JP</button>
+                <button type="button" data-lang="en" data-dual="skip" aria-pressed="false">EN</button>
+            </div>
+            <div id="theme-switch">
+                <span data-i18n="theme_light">SÁNG</span>
+                <sakuga-toggle id="theme-toggle" label="Dark mode"></sakuga-toggle>
+                <span data-i18n="theme_dark">TỐI</span>
+            </div>
+            <sakuga-button id="nav-open-studio" data-nav="/studio" data-i18n="nav_open_studio">Mở Studio →</sakuga-button>
+        </div>
+    </header>
+
+    <main class="landing-main">
+        <!-- 1. Hero Section -->
+        <article class="os-window landing-hero">
+            <div class="os-titlebar">
+                <span>WELCOME.EXE</span>
+                <span aria-hidden="true">− □ ×</span>
+            </div>
+            <div class="landing-hero-grid">
+                <div class="landing-hero-copy">
+                    <span class="landing-badge">LOCAL STUDIO · MODAL GPU · GEMMA 4 31B</span>
+                    <h1 class="landing-title" data-i18n="land_title">Góc làm việc AI &amp; đồng hành livestream của riêng bạn.</h1>
+                    <p class="landing-desc">
+                        <a href="/studio" class="landing-kbd-link"><kbd>Ume Studio</kbd></a> <span data-i18n="land_desc_after" data-i18n-html>kết hợp trợ lý <strong>Vivi</strong>, phòng chat giả lập 3 AI và bot Twitch trong một không gian Pastel OS dịu mắt, chạy gọn tại máy bạn.</span></p>
+                </div>
+
+                <section id="vivi" class="os-window landing-preview" aria-label="Xem trước hội thoại Vivi">
+                    <div class="os-titlebar">
+                        <span>CHAT · VIVI</span>
+                        <span aria-hidden="true">− □ ×</span>
+                    </div>
+                    <div id="vivi-preview-feed" class="vivi-preview-feed" aria-live="polite"></div>
+                    <div class="vivi-preview-bar">
+                        <small id="vivi-sample-index">Mẫu 1 / 3 · Local preview</small>
+                        <sakuga-button id="try-vivi" variant="secondary" data-i18n="land_try_vivi">Thử gọi Vivi</sakuga-button>
+                    </div>
+                </section>
+            </div>
+        </article>
+
+        <!-- 2. 3 Feature Pillars -->
+        <section id="features" class="landing-features" aria-label="Ba trụ cột tính năng">
+            <article class="os-window feature-card">
+                <div class="os-titlebar">
+                    <span>AI CHATBOT</span>
+                    <span aria-hidden="true">− □ ×</span>
+                </div>
+                <h2 data-i18n="land_f1_title">Trợ lý Vivi</h2>
+                <p data-i18n="land_f1_desc">Trò chuyện &amp; hỗ trợ code streaming trực tiếp với Gemma 4 31B trên Modal, render Markdown chuẩn,
+                    tùy chỉnh tham số suy luận và System Prompt.</p>
+            </article>
+
+            <article class="os-window feature-card">
+                <div class="os-titlebar">
+                    <span>VIRTUAL AUDIENCE</span>
+                    <span aria-hidden="true">− □ ×</span>
+                </div>
+                <h2 data-i18n="land_f2_title">3 AI tương tác</h2>
+                <p data-i18n="land_f2_desc">Giả lập 3 nhân vật AI tung hứng giữ nhịp phòng chat lúc livestream vắng, chạy worker độc lập, hỗ trợ
+                    kịch bản &amp; dry-run.</p>
+            </article>
+
+            <article class="os-window feature-card">
+                <div class="os-titlebar">
+                    <span>TWITCH BOT</span>
+                    <span aria-hidden="true">− □ ×</span>
+                </div>
+                <h2 data-i18n="land_f3_title">Trợ lý kênh trực tiếp</h2>
+                <p data-i18n="land_f3_desc">Kết nối OAuth trực tiếp lên kênh Twitch, hỗ trợ lệnh gọi bot/<code>@mention</code>, cooldown thông
+                    minh, bộ lọc từ cấm và chế độ thử offline trước khi lên sóng.</p>
+            </article>
+        </section>
+
+        <!-- 3. Architecture & Vibe Strip -->
+        <article id="architecture" class="os-window landing-strip" aria-label="Kiến trúc và Vibe">
+            <div class="os-titlebar">
+                <span data-i18n="land_strip_title">KIẾN TRÚC &amp; VIBE</span>
+                <span aria-hidden="true">− □ ×</span>
+            </div>
+            <div class="strip-body">
+                <div class="tech-pills">
+                    <span class="tech-pill">FastAPI</span>
+                    <span class="tech-pill">Gemma 4 31B</span>
+                    <span class="tech-pill">Modal L4 GPU</span>
+                    <span class="tech-pill">Sakuga VFX</span>
+                    <span class="tech-pill">Pastel Day / Night</span>
+                </div>
+                <div id="skyline-slot" class="skyline-slot"></div>
+            </div>
+        </article>
+    </main>
+
+    <!-- 4. Taskbar Footer -->
+    <footer class="landing-taskbar">
+        <span class="taskbar-brand">UME STUDIO · Made with (✿ ◡̀_◡́)ᕤ</span>
+    </footer>
+
+    <script src="/static/vendor/sakuga/button.js"></script>
+    <script src="/static/vendor/sakuga/toggle.js"></script>
+    <script src="/static/js/pastel-skyline-bg.js?v=20261210-land4"></script>
+    <script src="/static/js/sakuga-auto-fx.js?v=20261210-land4"></script>
+    <script src="/static/js/landing.js?v=20261210-land4"></script>
+    <script src="/static/js/i18n.js?v=20261210-land28"></script>
+    <script src="/static/js/vivi-reactions.js?v=20261210-land28"></script>
+</body>
+
+</html>

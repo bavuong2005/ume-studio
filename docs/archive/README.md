@@ -1,0 +1,90 @@
+# Kho lịch sử triển khai
+
+Lưu trữ ngày **11/12/2026**. Các file dưới đây giữ thiết kế, kế hoạch và kết quả tại thời điểm triển khai; không phải danh sách yêu cầu hiện hành. Xem [đặc tả UI hiện tại](../UI_SPEC.md), [hướng dẫn](../USER_GUIDE.md) và [runbook](../RUNBOOK.md).
+
+Yêu cầu giữ Hacker/Matrix, chuyển Hacker ↔ Pastel và các cổng kiểm tra đi kèm đã được thay thế. Không sửa lại kết quả kiểm thử lịch sử để mô tả Light/Dark.
+
+## Danh mục
+
+
+### Chatbot
+
+- [CHATBOT_PHASE_1.md](CHATBOT_PHASE_1.md)
+
+- [CHATBOT_PHASE_2.md](CHATBOT_PHASE_2.md)
+
+- [CHATBOT_PHASE_3.md](CHATBOT_PHASE_3.md)
+
+- [CHATBOT_PHASE_4.md](CHATBOT_PHASE_4.md)
+
+- [CHATBOT_PHASE_5.md](CHATBOT_PHASE_5.md)
+
+- [CHATBOT_PLAN.md](CHATBOT_PLAN.md)
+
+- [CHATBOT_SPEC.md](CHATBOT_SPEC.md)
+
+
+### Twitch Assistant
+
+- [TWITCH_ASSISTANT_PLAN.md](TWITCH_ASSISTANT_PLAN.md)
+
+- [TWITCH_ASSISTANT_REPORT.md](TWITCH_ASSISTANT_REPORT.md)
+
+- [TWITCH_ASSISTANT_SPEC.md](TWITCH_ASSISTANT_SPEC.md)
+
+- [TWITCH_GUIDE.md](TWITCH_GUIDE.md)
+
+
+### Virtual Audience
+
+- [VIRTUAL_AUDIENCE_PHASE_1.md](VIRTUAL_AUDIENCE_PHASE_1.md)
+
+- [VIRTUAL_AUDIENCE_PHASE_2.md](VIRTUAL_AUDIENCE_PHASE_2.md)
+
+- [VIRTUAL_AUDIENCE_PHASE_3.md](VIRTUAL_AUDIENCE_PHASE_3.md)
+
+- [VIRTUAL_AUDIENCE_PHASE_4.md](VIRTUAL_AUDIENCE_PHASE_4.md)
+
+- [VIRTUAL_AUDIENCE_PHASE_5.md](VIRTUAL_AUDIENCE_PHASE_5.md)
+
+- [VIRTUAL_AUDIENCE_PLAN.md](VIRTUAL_AUDIENCE_PLAN.md)
+
+- [VIRTUAL_AUDIENCE_SPEC.md](VIRTUAL_AUDIENCE_SPEC.md)
+
+- [VIRTUAL_AUDIENCE_STUDIO_GUIDE.md](VIRTUAL_AUDIENCE_STUDIO_GUIDE.md)
+
+- [VIRTUAL_AUDIENCE_WORKER_GUIDE.md](VIRTUAL_AUDIENCE_WORKER_GUIDE.md)
+
+
+### Giao diện cũ
+
+- [UI_MATRIX_REPORT.md](UI_MATRIX_REPORT.md)
+
+- [UI_POLISH_PLAN.md](UI_POLISH_PLAN.md)
+
+- [UI_POLISH_REPORT.md](UI_POLISH_REPORT.md)
+
+- [UI_REBUILD_PLAN.md](UI_REBUILD_PLAN.md)
+
+- [UI_REBUILD_REPORT.md](UI_REBUILD_REPORT.md)
+
+- [UI_THEME_PLAN.md](UI_THEME_PLAN.md)
+
+- [UI_THEME_SPEC.md](UI_THEME_SPEC.md)
+
+
+### Migration sang FastAPI
+
+- [MIGRATION_AUDIT.md](MIGRATION_AUDIT.md)
+
+- [MIGRATION_PHASE_1.md](MIGRATION_PHASE_1.md)
+
+- [MIGRATION_PHASE_2.md](MIGRATION_PHASE_2.md)
+
+- [MIGRATION_PHASE_3.md](MIGRATION_PHASE_3.md)
+
+- [MIGRATION_PHASE_4.md](MIGRATION_PHASE_4.md)
+
+- [MIGRATION_PLAN.md](MIGRATION_PLAN.md)
+
+- [MIGRATION_SPEC.md](MIGRATION_SPEC.md)

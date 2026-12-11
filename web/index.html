@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ume Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preload" as="image" href="/static/assets/vivi-idle.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-thinking.webp">
+    <link rel="preload" as="image" href="/static/assets/user-npc.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-happy.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-dizzy.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-angry.webp">
+    <link rel="preload" as="image" href="/static/assets/vivi-panic.webp">
+    <script>try { let t = localStorage.getItem('ui_theme'); if (t === 'hacker' || t === 'pastel-os') t = 'light'; if (t !== 'dark') t = 'light'; localStorage.setItem('ui_theme', t); document.documentElement.dataset.theme = t } catch { document.documentElement.dataset.theme = 'light' }</script>
+    <link rel="stylesheet" href="/static/css/fonts.css?v=20261210-ui46">
+    <link rel="stylesheet" href="/static/css/base.css?v=20261210-ui46">
+    <link rel="stylesheet" href="/static/css/theme-pastel.css?v=20261210-ui46">
+    <link rel="stylesheet" href="/static/css/layout.css?v=20261210-ui46">
+    <link id="pastel-google-fonts"
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=DotGothic16&amp;family=JetBrains+Mono:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Silkscreen:wght@400;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/typography-pastel.css?v=20261210-ui46">
+    <link rel="stylesheet" href="/static/css/theme-midnight.css?v=20261210-ui46">
+</head>
+
+<body>
+    <header><strong
+            class="app-brand"><svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="5" y="10" width="50" height="38" rx="8" fill="var(--icon-paper)" stroke="var(--icon-line)"
+                    stroke-width="4" />
+                <path d="m16 23 8 7-8 7m14 0h10M24 49v7m-8 1h28" fill="none" stroke="var(--icon-line)" stroke-width="4"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <path d="m51 2 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="var(--icon-star)" stroke="var(--icon-line)"
+                    stroke-width="2" />
+            </svg>UME STUDIO</strong>
+        <span id="gpu-badge" class="gpu-badge" data-state="unknown" role="status" aria-live="polite"><i
+                aria-hidden="true"></i><span id="gpu-badge-text" data-i18n="gpu_unknown">GPU chưa kiểm tra</span></span>
+        <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="vi" data-dual="skip" aria-pressed="true">VI</button>
+            <button type="button" data-lang="ja" data-dual="skip" aria-pressed="false">JP</button>
+            <button type="button" data-lang="en" data-dual="skip" aria-pressed="false">EN</button>
+        </div>
+        <div id="theme-switch"><span data-i18n="theme_light">S&#xC1;NG</span><sakuga-toggle id="theme-toggle"
+                label="Dark mode"></sakuga-toggle><span data-i18n="theme_dark">T&#x1ED0;I</span></div>
+        <sakuga-button id="nav-open-landing" data-nav="/" data-i18n="nav_open_landing">Landing Page &#x2192;</sakuga-button>
+    </header>
+    <div class="layout">
+        <aside id="sidebar">
+            <div class="sidebar-top">
+                <p>Gemma 4 31B · GGUF</p>
+                <button id="sidebar-toggle" data-dual="skip" aria-expanded="true" aria-controls="sidebar">&lt;&lt;</button>
+            </div>
+            <nav aria-label="Không gian làm việc">
+                <button data-workspace="chatbot" data-i18n="ws_chatbot">AI Chatbot</button>
+                <details id="sidebar-advanced" class="sidebar-advanced">
+                    <summary data-i18n="ws_advanced">Tính năng nâng cao · Livestream</summary>
+                    <div class="advanced-list">
+                        <button data-workspace="virtual-audience" data-i18n="ws_va">Virtual Audience</button>
+                        <button data-workspace="twitch-v1" data-i18n="ws_twitch">Twitch Bot</button>
+                    </div>
+                </details>
+            </nav>
+            <div id="sidebar-controls"></div>
+        </aside>
+        <main>
+            <p id="notice" role="status" aria-live="polite"></p>
+            <section id="chatbot" aria-label="AI Chatbot">
+                <article class="hero">
+                    <div class="row"><b>UME / TERMINAL STUDIO</b><button id="hero-replay" data-i18n="hero_replay">Phát lại</button><button
+                            id="hero-stop" data-i18n="hero_stop">Dừng</button></div>
+                    <h1 data-i18n="hero_h1" data-i18n-html>Ý tưởng của bạn.<br>Không gian để xây.</h1>
+                    <p data-i18n="hero_sub">KHÁM PHÁ UME STUDIO</p>
+                    <div id="presets" class="row"></div>
+                    <p id="hero-preview">Đọc. Hiểu. Xây dựng.</p><small>31B / Q4_K_M · L4 · CONTEXT 8192</small>
+                </article>
+                <article>
+                    <h2>CHAT</h2>
+                    <div id="suggestions" class="row"></div>
+                    <div id="messages" aria-label="Lịch sử chat"></div>
+                    <p id="chat-status" role="status"></p>
+                    <form id="chat-form"><label><span data-i18n="chat_label">Tin nhắn</span><textarea id="chat-draft" rows="3"
+                                data-i18n-placeholder="chat_placeholder" placeholder="Nhập câu hỏi hoặc ý tưởng của bạn"></textarea></label>
+                        <div class="row"><button id="chat-send" type="submit" data-i18n="chat_send">Gửi tin nhắn</button><button
+                                id="chat-stop" type="button" disabled data-i18n="chat_stop">Dừng streaming</button></div>
+                    </form>
+                </article>
+            </section>
+            <section id="virtual-audience" hidden aria-label="Virtual Audience">
+                <div class="row">
+                    <h1>Virtual Audience · 3 AI</h1><button id="va-start">Start</button><button
+                        id="va-pause">Pause</button><button id="va-stop">Stop</button>
+                </div>
+                <p id="va-status" role="status"></p>
+                <div class="columns">
+                    <article>
+                        <h2>LIVE CHAT MONITOR</h2>
+                        <div id="va-feed" class="feed"></div>
+                        <p id="va-context"></p>
+                        <form id="cue-form"><label>Tình huống vừa xảy ra<input id="va-cue"
+                                    maxlength="600"></label><button id="cue-send">Gửi</button></form><small>Ngữ cảnh cho
+                            lượt kế tiếp. Worker chạy độc lập; đóng trang không dừng worker.</small>
+                    </article>
+                    <article>
+                        <h2>CONTROL DECK</h2>
+                        <div class="row" role="tablist" aria-label="Control Deck"><button role="tab"
+                                data-va-tab="accounts">Tài khoản (3)</button><button role="tab"
+                                data-va-tab="personas">Nhân vật & Kênh</button><button role="tab"
+                                data-va-tab="cost">Nhịp & Chi phí</button></div>
+                        <div id="va-accounts" role="tabpanel"></div>
+                        <div id="va-personas" role="tabpanel" hidden></div>
+                        <div id="va-cost" role="tabpanel" hidden></div><button id="va-save">Lưu cấu
+                            hình</button><small>Save lưu dry-run. Start dùng cả thay đổi chưa Save.</small>
+                    </article>
+                </div>
+            </section>
+            <section id="twitch-v1" hidden aria-label="Twitch Bot">
+                <div class="row tw-header">
+                    <h1>Trợ lý trên kênh Twitch</h1>
+                    <div class="row"><button id="tw-refresh">Cập nhật trạng thái</button><button id="tw-stop">Dừng
+                            bot</button></div>
+                </div>
+                <div class="tw-status-strip">
+                    <div id="tw-metrics" class="metrics"></div>
+                    <p id="tw-status" role="status"></p>
+                </div>
+                <div class="tw-grid">
+                    <div class="tw-col-main">
+                        <details open>
+                            <summary>2 / Kênh, cá tính và giới hạn</summary>
+                            <form id="tw-config"></form>
+                        </details>
+                    </div>
+                    <div class="tw-col-side">
+                        <details open>
+                            <summary>1 / Kết nối tài khoản bot</summary>
+                            <p id="tw-account"></p>
+                            <div class="row"><button id="tw-connect">Chuẩn bị đăng nhập Twitch</button><button
+                                    id="tw-revoke">Hủy đăng nhập / Xóa kết nối local</button></div>
+                            <a id="tw-oauth" target="_blank" rel="noopener noreferrer" hidden>Mở Twitch để đăng nhập</a>
+                        </details>
+                        <details>
+                            <summary>3 / Thử luồng gọi bot offline</summary>
+                            <label>Câu hỏi thử<input id="tw-question" value="Lịch stream của kênh là gì?"></label>
+                            <button id="tw-preview">Xem preview offline</button>
+                            <pre id="tw-preview-output"></pre>
+                        </details>
+                        <article class="tw-launch-card">
+                            <label><input type="checkbox" id="tw-live">Tôi cho phép gửi công khai và gọi GPU khi tắt
+                                dry-run.</label>
+                            <button id="tw-start">Bắt đầu bot</button>
+                            <pre id="tw-stats"></pre>
+                            <small>Blocklist chỉ giảm rủi ro. LIVE yêu cầu tắt Shared Chat và có thể phát sinh phí GPU.</small>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/i18n.js?v=20261211-language"></script>
+    <script src="/static/js/state.js?v=20261211-language"></script>
+    <script src="/static/js/api.js?v=20261210-ui46"></script>
+    <script src="/static/js/markdown.js?v=20261210-ui46"></script>
+    <script src="/static/js/vivi-emotes.js?v=20261210-ui46"></script>
+    <script src="/static/js/workspaces/chatbot.js?v=20261210-ui46"></script>
+    <script src="/static/js/math-renderer.js?v=20261210-math1"></script>
+    <script src="/static/js/workspaces/virtual_audience.js?v=20261210-ui46"></script>
+    <script src="/static/js/workspaces/twitch_v1.js?v=20261210-ui46"></script>
+    <script src="/static/vendor/sakuga/button.js"></script>
+    <script src="/static/vendor/sakuga/radio.js"></script>
+    <script src="/static/vendor/sakuga/slider.js"></script>
+    <script src="/static/vendor/sakuga/tabs.js"></script>
+    <script src="/static/vendor/sakuga/input.js"></script>
+    <script src="/static/vendor/sakuga/toggle.js"></script>
+    <script src="/static/vendor/sakuga/checkbox.js"></script>
+    <script src="/static/vendor/sakuga/progress.js"></script>
+    <script src="/static/vendor/sakuga/toast.js"></script>
+    <script src="/static/vendor/sakuga/tooltip.js"></script>
+    <script src="/static/js/ui-pastel-sakuga.js?v=20261210-ui46"></script>
+    <script src="/static/js/pastel-skyline-bg.js?v=20261210-ui46"></script>
+    <script src="/static/js/sakuga-auto-fx.js?v=20261210-ui46"></script>
+    <script src="/static/js/hero-motion.js?v=20261210-ui46"></script>
+    <script src="/static/js/app.js?v=20261210-ui46"></script>
+    <script src="/static/js/vivi-reactions.js?v=20261210-ui46"></script>
+</body>
+
+</html>

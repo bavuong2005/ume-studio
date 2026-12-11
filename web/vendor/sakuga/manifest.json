@@ -1,0 +1,62 @@
+﻿[
+    {
+        "file":  "button.js",
+        "sha256":  "A44B5B453915AB99DC8F325F51CC11C1D1847FEF1F207B6C11F14DBBAB3D0FC8",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/button/button.js"
+    },
+    {
+        "file":  "radio.js",
+        "sha256":  "AE88918ED1FB262BC449111E93A47158BE51C134F8F20D0E6757B6204DC38F13",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/radio/radio.js"
+    },
+    {
+        "file":  "slider.js",
+        "sha256":  "979C968D1AE99339DDBAA2B4A9A3EC3407FBAD58B7487D24A1FEE85A3B7DB860",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/slider/slider.js"
+    },
+    {
+        "file":  "tabs.js",
+        "sha256":  "58BFDFA6C72EE78FC3704D6A63015B1D4F9F5F895EBB7261651F8509E5CC8682",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/tabs/tabs.js"
+    },
+    {
+        "file":  "input.js",
+        "sha256":  "05788983579034FC8441CE309F569AD30010C6CEB85EF200B3D618FA56CA0566",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/input/input.js"
+    },
+    {
+        "file":  "toggle.js",
+        "sha256":  "B76B4C3F72638291A3B57C2A9479D51791B0789A85C078EA7E02E311ED2FE74E",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/toggle/toggle.js"
+    },
+    {
+        "file":  "checkbox.js",
+        "sha256":  "F179AD64C072024E2056B2EB13A6D96B5AB8FF5B852B880699133CF3338A27C3",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/checkbox/checkbox.js"
+    },
+    {
+        "file":  "progress.js",
+        "sha256":  "195EE9641C1267FC159F48DAE178DBA67B46D779719BD40FBFAF6958274D55B3",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/progress/progress.js"
+    },
+    {
+        "file":  "toast.js",
+        "sha256":  "4280E2B7DDF444A8676C2DF52AFCC2FCEDC680E8694855434FBD7673FD90C0FF",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/toast/toast.js"
+    },
+    {
+        "file":  "tooltip.js",
+        "sha256":  "77E1819E6D938E95D9D2B544CD7E4485AFA34A29A186CEF07C48F2CBF619DD99",
+        "verified":  true,
+        "source":  "https://sakuga-vfx.vercel.app/tooltip/tooltip.js"
+    }
+]

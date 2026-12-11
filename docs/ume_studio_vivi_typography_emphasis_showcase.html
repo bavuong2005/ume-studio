@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UME STUDIO · Vivi Typography &amp; Emphasis Showcase</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Silkscreen, Chakra Petch, Nunito, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       UME STUDIO — PASTEL OS DESIGN TOKENS (LIGHT & PASTEL NIGHT OS DARK)
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-outer-1: #B892FF;
+      --bg-outer-2: #D8B4FE;
+      --bg-outer-3: #F2B8D4;
+      --grid-line: rgba(255, 255, 255, 0.25);
+
+      --bg-topbar: #EFE6FF;
+      --bg-window: #FAF6EB;
+      --bg-card: #FFFFFF;
+      --bg-titlebar: #C7A8FF;
+      --titlebar-stripe: rgba(255, 255, 255, 0.24);
+      --titlebar-ink: #3B235A;
+
+      --ink-border: #3B235A;
+      --shadow-win: #3B235A;
+      --shadow-btn: #3B235A;
+      --ink-primary: #3B235A;
+      --ink-muted: #6E5494;
+
+      --btn-bg: #FAF6EB;
+      --btn-hover: #EFE6FF;
+      --btn-active: #C7A8FF;
+      --btn-accent-bg: #F2A2C6;
+      --btn-accent-ink: #3B235A;
+
+      /* Emphasis Tokens (Light) */
+      --strong-bg: #EFE6FF;
+      --strong-ink: #3B235A;
+      --code-bg: #EAE2F8;
+      --code-ink: #3B235A;
+      --code-border: rgba(59, 35, 90, 0.28);
+      --mark-yellow-bg: #FFE599;
+      --mark-yellow-ink: #3B235A;
+      --mark-pink-bg: #FFD6E8;
+      --mark-pink-ink: #3B235A;
+      --kbd-bg: #FAF6EB;
+      --kbd-ink: #3B235A;
+      --kbd-border: #3B235A;
+      --kbd-shadow: #3B235A;
+      --pill-bg: #E7D9FF;
+      --pill-ink: #3B235A;
+      --pill-border: #3B235A;
+      --wavy-color: #F2A2C6;
+      --em-ink: #6B4897;
+      --del-color: #E07AA8;
+
+      --font-pixel: 'Silkscreen', 'JetBrains Mono', monospace;
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer-1: #1B1333;
+      --bg-outer-2: #352159;
+      --bg-outer-3: #4E2A69;
+      --grid-line: rgba(199, 168, 255, 0.08);
+
+      --bg-topbar: #22193A;
+      --bg-window: #2A2044;
+      --bg-card: #332654;
+      --bg-titlebar: #C7A8FF;
+      --titlebar-stripe: rgba(36, 23, 56, 0.08);
+      --titlebar-ink: #241738;
+
+      --ink-border: #E2D4FF;
+      --shadow-win: #7859B8;
+      --shadow-btn: #8F6ED1;
+      --ink-primary: #FAF6EB;
+      --ink-muted: #C7B6E8;
+
+      --btn-bg: #3C2D61;
+      --btn-hover: #4A3875;
+      --btn-active: #F2A2C6;
+      --btn-accent-bg: #F2A2C6;
+      --btn-accent-ink: #241738;
+
+      /* Emphasis Tokens (Pastel Night OS) */
+      --strong-bg: #3D2C5E;
+      --strong-ink: #FFE599;
+      --code-bg: #1D152B;
+      --code-ink: #9EC5FE;
+      --code-border: rgba(226, 212, 255, 0.35);
+      --mark-yellow-bg: rgba(255, 229, 153, 0.24);
+      --mark-yellow-ink: #FFE599;
+      --mark-pink-bg: rgba(242, 162, 198, 0.26);
+      --mark-pink-ink: #FFD6E8;
+      --kbd-bg: #3C2D61;
+      --kbd-ink: #FAF6EB;
+      --kbd-border: #E2D4FF;
+      --kbd-shadow: #8F6ED1;
+      --pill-bg: #3C2D61;
+      --pill-ink: #FAF6EB;
+      --pill-border: #C7A8FF;
+      --wavy-color: #F2A2C6;
+      --em-ink: #D7C4FA;
+      --del-color: #F2A2C6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: linear-gradient(180deg, var(--bg-outer-1) 0%, var(--bg-outer-2) 55%, var(--bg-outer-3) 100%);
+      background-attachment: fixed;
+      transition: color 0.22s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Retro Grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Night Stars (visible in Dark mode) */
+    .night-stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    [data-theme="dark"] .night-stars {
+      opacity: 1;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .star-dot {
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    /* Typography Helpers */
+    .font-pixel {
+      font-family: var(--font-pixel);
+      letter-spacing: 0.04em;
+    }
+    .font-display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+    .font-body {
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+    .font-code {
+      font-family: var(--font-code);
+      font-weight: 500;
+    }
+
+    /* Pastel OS Window */
+    .os-window {
+      background: var(--bg-window);
+      border: 2px solid var(--ink-border);
+      border-radius: 10px;
+      box-shadow: 5px 5px 0px var(--shadow-win);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .os-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background-color: var(--bg-titlebar);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 6px,
+        var(--titlebar-stripe) 6px,
+        var(--titlebar-stripe) 8px
+      );
+      border-bottom: 2px solid var(--ink-border);
+      border-radius: 8px 8px 0 0;
+      color: var(--titlebar-ink);
+    }
+
+    /* Tactile Buttons */
+    .retro-btn {
+      background: var(--btn-bg);
+      color: var(--ink-primary);
+      border: 2px solid var(--ink-border);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0px var(--shadow-btn);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+    .retro-btn:hover {
+      background: var(--btn-hover);
+    }
+    .retro-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--shadow-btn);
+    }
+    .retro-btn-accent {
+      background: var(--btn-accent-bg);
+      color: var(--btn-accent-ink);
+      border-color: var(--ink-border);
+    }
+    .retro-btn-accent:hover {
+      filter: brightness(1.05);
+    }
+
+    /* Micro-bounce animation on click */
+    @keyframes microBounce {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.06, 0.92); }
+      65% { transform: scale(0.97, 1.04); }
+      100% { transform: scale(1, 1); }
+    }
+    .bounce-pop {
+      animation: microBounce 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Theme Toggle Switch */
+    .theme-switch {
+      position: relative;
+      width: 54px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #C7A8FF;
+      border: 2px solid var(--ink-border);
+      box-shadow: 2px 2px 0px var(--shadow-btn);
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    .theme-switch-thumb {
+      position: absolute;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FAF6EB;
+      border: 2px solid #3B235A;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+    .theme-switch[aria-checked="true"] .theme-switch-thumb {
+      transform: translateX(25px);
+      background: #FFE599;
+      border-color: #241738;
+    }
+
+    /* Filter Chips */
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 2px solid var(--ink-border);
+      background: var(--btn-bg);
+      color: var(--ink-primary);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 2px 2px 0px var(--shadow-btn);
+      transition: all 0.14s ease;
+    }
+    .filter-chip.is-on {
+      background: var(--bg-titlebar);
+      color: var(--titlebar-ink);
+    }
+    .filter-chip:not(.is-on) {
+      opacity: 0.58;
+      box-shadow: none;
+    }
+    .filter-chip:active {
+      transform: translate(1px, 1px);
+    }
+
+    /* =====================================================================
+       8 VIVI EMPHASIS STYLES (LIVE DEMO + EXPORTABLE)
+       ===================================================================== */
+    .vivi-msg strong {
+      font-weight: 800;
+      background: var(--strong-bg);
+      color: var(--strong-ink);
+      padding: 1px 6px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .vivi-msg code {
+      font-family: var(--font-code);
+      font-weight: 500;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1.5px solid var(--code-border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .vivi-msg mark {
+      background: var(--mark-yellow-bg);
+      color: var(--mark-yellow-ink);
+      padding: 1px 6px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .vivi-msg mark.pink {
+      background: var(--mark-pink-bg);
+      color: var(--mark-pink-ink);
+    }
+
+    .vivi-msg kbd {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 0.78em;
+      line-height: 1.2;
+      background: var(--kbd-bg);
+      color: var(--kbd-ink);
+      border: 2px solid var(--kbd-border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin: 0 1px;
+      box-shadow: 2px 2px 0px var(--kbd-shadow);
+      cursor: pointer;
+      vertical-align: 1px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .vivi-msg kbd:hover,
+    .vivi-msg kbd:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--kbd-shadow);
+    }
+
+    .vivi-msg .pill {
+      display: inline-block;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      line-height: 1.2;
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1.5px solid var(--pill-border);
+      border-radius: 9999px;
+      padding: 2px 9px;
+      vertical-align: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .vivi-msg u.wavy {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: var(--wavy-color);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .vivi-msg em {
+      font-style: italic;
+      color: var(--em-ink);
+      transition: all 0.2s ease;
+    }
+
+    .vivi-msg del {
+      opacity: 0.65;
+      text-decoration-line: line-through;
+      text-decoration-color: var(--del-color);
+      text-decoration-thickness: 2px;
+      transition: all 0.2s ease;
+    }
+
+    /* =====================================================================
+       LIVE TOGGLE OFF STATES (BEFORE / AFTER COMPARISON)
+       ===================================================================== */
+    .off-strong .vivi-msg strong {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-weight: 700;
+    }
+    .off-code .vivi-msg code {
+      font-family: inherit;
+      font-weight: inherit;
+      font-size: inherit;
+      background: transparent;
+      color: inherit;
+      border-color: transparent;
+      padding: 0;
+    }
+    .off-mark .vivi-msg mark,
+    .off-mark .vivi-msg mark.pink {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .off-kbd .vivi-msg kbd {
+      font-family: inherit;
+      font-size: inherit;
+      background: transparent;
+      color: inherit;
+      border-color: transparent;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+      transform: none;
+    }
+    .off-pill .vivi-msg .pill {
+      font-family: inherit;
+      font-size: inherit;
+      background: transparent;
+      color: inherit;
+      border-color: transparent;
+      padding: 0;
+    }
+    .off-wavy .vivi-msg u.wavy {
+      text-decoration: none;
+    }
+    .off-em .vivi-msg em {
+      font-style: normal;
+      color: inherit;
+    }
+    .off-del .vivi-msg del {
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    /* Style Showcase Card */
+    .style-card {
+      background: var(--bg-card);
+      border: 2px solid var(--ink-border);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0px var(--shadow-btn);
+      transition: transform 0.12s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Toast Notification */
+    #toast-box {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      background: var(--bg-window);
+      color: var(--ink-primary);
+      border: 2px solid var(--ink-border);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0px var(--shadow-win);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="night-stars" aria-hidden="true">
+    <svg class="w-full h-full" preserveAspectRatio="none">
+      <circle cx="8%" cy="16%" r="2" fill="#FAF6EB" class="star-dot" />
+      <circle cx="22%" cy="28%" r="1.5" fill="#F2A2C6" class="star-dot" style="animation-delay: 0.7s" />
+      <circle cx="48%" cy="12%" r="2.2" fill="#FFE599" class="star-dot" style="animation-delay: 1.4s" />
+      <circle cx="76%" cy="22%" r="1.8" fill="#FAF6EB" class="star-dot" style="animation-delay: 0.3s" />
+      <circle cx="91%" cy="15%" r="2.4" fill="#C7A8FF" class="star-dot" style="animation-delay: 1.9s" />
+      <circle cx="14%" cy="72%" r="1.6" fill="#9EC5FE" class="star-dot" style="animation-delay: 1.1s" />
+      <circle cx="88%" cy="68%" r="2" fill="#FFE599" class="star-dot" style="animation-delay: 0.5s" />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       STICKY TOPBAR
+       ===================================================================== -->
+  <header
+    class="sticky top-0 z-40 border-b-2 transition-colors duration-200"
+    style="background: var(--bg-topbar); border-color: var(--ink-border);"
+  >
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mini Retro Terminal SVG + Title -->
+      <div class="flex items-center gap-2.5">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="23" height="16" rx="3.5" fill="var(--bg-window)" stroke="var(--ink-border)" stroke-width="2.2" />
+          <path d="M8 10L11.5 12.5L8 15" stroke="var(--ink-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M13.5 15H17.5" stroke="var(--ink-primary)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M11 20.5V23.5M17 20.5V23.5M8.5 23.5H19.5" stroke="var(--ink-border)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M23.5 2L24.3 4.2L26.5 5L24.3 5.8L23.5 8L22.7 5.8L20.5 5L22.7 4.2L23.5 2Z" fill="#F2A2C6" />
+        </svg>
+        <span class="font-pixel text-sm sm:text-base leading-none" style="color: var(--ink-primary);">
+          UME STUDIO · STYLE LAB
+        </span>
+      </div>
+
+      <!-- Right: SÁNG / TỐI Toggle + Copy All CSS -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="flex items-center gap-2">
+          <span id="lbl-light" class="font-pixel text-[11px]" style="color: var(--ink-primary);">SÁNG</span>
+          <button
+            id="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Chuyển đổi chế độ Sáng và Tối"
+            class="theme-switch"
+          >
+            <span class="theme-switch-thumb"></span>
+          </button>
+          <span id="lbl-dark" class="font-pixel text-[11px]" style="color: var(--ink-muted);">TỐI</span>
+        </div>
+
+        <button
+          id="btn-copy-all"
+          type="button"
+          class="retro-btn retro-btn-accent px-3.5 py-1.5 text-xs font-body flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Copy CSS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-7 pb-16">
+    <!-- =====================================
+         WINDOW 1: CHAT · VIVI (LIVE PREVIEW)
+         ===================================== -->
+    <section id="live-preview-window" class="os-window" aria-label="Xem trước hội thoại Vivi">
+      <div class="os-titlebar">
+        <span class="font-pixel text-xs">CHAT · VIVI (LIVE PREVIEW)</span>
+        <div class="flex items-center gap-2 font-pixel text-xs select-none" aria-hidden="true">
+          <span>-</span>
+          <span>□</span>
+          <span>×</span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Interactive Toggle Bar -->
+        <div class="pb-4 border-b-2 border-dashed space-y-2.5" style="border-color: var(--code-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-body" style="color: var(--ink-muted);">
+              Bấm bật/tắt từng kiểu nhấn nhá để so sánh trực tiếp (Trước / Sau):
+            </span>
+            <button id="btn-toggle-all" type="button" class="retro-btn px-2.5 py-1 text-[11px] font-pixel">
+              TẮT TẤT CẢ
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" id="filter-chips">
+            <button type="button" class="filter-chip is-on" data-filter="strong">✓ In đậm</button>
+            <button type="button" class="filter-chip is-on" data-filter="code">✓ Code</button>
+            <button type="button" class="filter-chip is-on" data-filter="mark">✓ Bút dạ quang</button>
+            <button type="button" class="filter-chip is-on" data-filter="kbd">✓ Phím KBD</button>
+            <button type="button" class="filter-chip is-on" data-filter="pill">✓ Nhãn Pixel</button>
+            <button type="button" class="filter-chip is-on" data-filter="wavy">✓ Gạch sóng</button>
+            <button type="button" class="filter-chip is-on" data-filter="em">✓ In nghiêng</button>
+            <button type="button" class="filter-chip is-on" data-filter="del">✓ Gạch ngang</button>
+          </div>
+        </div>
+
+        <!-- 3 Live Vivi Sample Messages -->
+        <div id="vivi-messages-wrap" class="space-y-4">
+          <!-- Message 1: Debounce Example -->
+          <article class="style-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] px-2 py-0.5 rounded-full" style="background: var(--bg-titlebar); color: var(--titlebar-ink);">
+                VIVI ✿ · MẪU 01 (DEBOUNCE)
+              </span>
+              <span class="font-pixel text-[10px]" style="color: var(--ink-muted);">21:05</span>
+            </div>
+            <p class="vivi-msg text-[15px] leading-relaxed m-0">
+              Dễ ợt luôn (✿ ˶ˆ꒳ˆ˵ ) Dùng <strong>setTimeout</strong> kết hợp <code>clearTimeout(id)</code> để <mark>gom sự kiện gõ nhanh</mark>, giữ UI mượt <span class="pill">60fps</span> — không còn cảnh <del>lag tung chảo</del> nữa nhé! Nhấn <kbd>Enter</kbd> để gửi hoặc <kbd>Space</kbd> để bung tia <u class="wavy">Sakuga VFX</u> nha ദ്ദി(✿ ˉ͈̀꒳ˉ͈́ )✧
+            </p>
+          </article>
+
+          <!-- Message 2: Playful Vivi -->
+          <article class="style-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] px-2 py-0.5 rounded-full" style="background: var(--bg-titlebar); color: var(--titlebar-ink);">
+                VIVI ✿ · MẪU 02 (TRÊU ĐÙA)
+              </span>
+              <span class="font-pixel text-[10px]" style="color: var(--ink-muted);">21:07</span>
+            </div>
+            <p class="vivi-msg text-[15px] leading-relaxed m-0">
+              Hì, <em>"nhắc nhẹ một chút thôi nha..."</em> Bạn nhớ kiểm tra <span class="pill">200 OK</span> trước khi bật bot, kẻo <del>quên push code</del> lại ngồi <mark class="pink">debug tới 3 giờ sáng</mark> đó! (✿ ˵ •̀ ᴗ - ˵ ) ✧
+            </p>
+          </article>
+
+          <!-- Message 3: Technical Tip -->
+          <article class="style-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-pixel text-[10px] px-2 py-0.5 rounded-full" style="background: var(--bg-titlebar); color: var(--titlebar-ink);">
+                VIVI ✿ · MẪU 03 (MẸO KỸ THUẬT)
+              </span>
+              <span class="font-pixel text-[10px]" style="color: var(--ink-muted);">21:09</span>
+            </div>
+            <p class="vivi-msg text-[15px] leading-relaxed m-0">
+              Mẹo nhỏ cho <span class="pill">31B</span>: bấm <kbd>Ctrl</kbd> + <kbd>K</kbd> để mở nhanh, dùng <code>marked.parse()</code> thay vì Regex tay để <u class="wavy">hiển thị chuẩn Markdown</u> nha (✿ ◡̀_◡́)ᕤ
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         WINDOW 2: 8 EMPHASIS STYLES GALLERY
+         ===================================== -->
+    <section class="os-window" aria-label="Bộ sưu tập 8 kiểu nhấn nhá">
+      <div class="os-titlebar">
+        <span class="font-pixel text-xs">BỘ SƯU TẬP 8 KIỂU NHẤN NHÁ (CLICK ĐỂ CHỌN COPY)</span>
+        <div class="flex items-center gap-2 font-pixel text-xs select-none" aria-hidden="true">
+          <span>-</span>
+          <span>□</span>
+          <span>×</span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="cards-grid">
+          <!-- Card 1: Strong -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">1. In đậm Highlight</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;strong&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Dùng <strong>setTimeout</strong> để tối ưu tốc độ phản hồi.
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Nhấn mạnh từ khóa chính trong câu trả lời Markdown để tách biệt hẳn với chữ Nunito Bold.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="strong">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 2: Inline Code -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">2. Inline Code</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;code&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Gọi hàm <code>clearTimeout(id)</code> hoặc <code>marked.parse()</code>.
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Tên hàm, biến, đường dẫn file, câu lệnh terminal nằm lẫn trong đoạn văn.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="code">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 3: Highlighter Mark -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">3. Bút dạ quang Vàng / Hồng</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;mark&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Ghi chú <mark>gom sự kiện gõ nhanh</mark> &amp; <mark class="pink">debug tới 3 giờ sáng</mark>.
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Tô sáng ý quan trọng như nét bút marker trên giấy note (vàng cho mẹo hay, hồng cho cảnh báo dễ thương).
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="mark">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 4: Retro KBD -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">4. Phím bấm Retro (Bấm thử!)</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;kbd&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Nhấn <kbd>Enter</kbd>, <kbd>Space</kbd> hoặc <kbd>Ctrl</kbd> + <kbd>K</kbd> nhé!
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Hướng dẫn phím tắt, thao tác bàn phím — có bóng đổ cứng và lún xuống khi di chuột/click.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="kbd">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 5: Pixel Pill Badge -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">5. Nhãn thông số Pixel</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">.pill</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Trạng thái: <span class="pill">60fps</span> <span class="pill">200 OK</span> <span class="pill">31B</span>
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Thông số kỹ thuật ngắn tiếng Anh/số (FPS, mã HTTP, tên model) để bật chất Retro OS.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="pill">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 6: Wavy Underline -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">6. Gạch chân nét sóng</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;u class="wavy"&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Bung tia <u class="wavy">Sakuga VFX</u> và <u class="wavy">hiển thị chuẩn Markdown</u>.
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Muốn nhấn nhẹ nhàng, nữ tính và thoáng mắt hơn so với việc tô nguyên khối nền.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="wavy">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 7: Italic -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">7. In nghiêng dịu mắt</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;em&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Vivi nói nhỏ: <em>"nhắc nhẹ một chút thôi nha..."</em>
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Lời thì thầm, trích dẫn thơ/câu thoại hoặc sắc thái cảm xúc mềm mại của Vivi.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="em">Copy CSS</button>
+            </div>
+          </div>
+
+          <!-- Card 8: Strikethrough -->
+          <div class="style-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-base m-0">8. Gạch ngang trêu đùa</h2>
+                <span class="font-code text-[11px] px-2 py-0.5 rounded" style="background: var(--code-bg); color: var(--code-ink);">&lt;del&gt;</span>
+              </div>
+              <div class="vivi-msg py-2.5 px-3 rounded-lg border border-dashed" style="border-color: var(--code-border);">
+                Không còn cảnh <del>lag tung chảo</del> hay <del>quên push code</del>!
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color: var(--ink-muted);">
+                <strong>Dùng khi:</strong> Câu đùa "lầy" kiểu tự sửa lời nói của Vivi hoặc gạch bỏ phương án cũ.
+              </p>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="retro-btn px-3 py-1 text-[11px] font-pixel" data-copy-snippet="del">Copy CSS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" role="status" aria-live="polite">
+    <span class="font-pixel text-xs" style="color: #F2A2C6;">✿</span>
+    <span id="toast-msg" class="font-body">Đã copy CSS!</span>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const lblLight = document.getElementById('lbl-light');
+      const lblDark = document.getElementById('lbl-dark');
+      const liveWrap = document.getElementById('vivi-messages-wrap');
+      const filterChips = document.querySelectorAll('#filter-chips .filter-chip');
+      const btnToggleAll = document.getElementById('btn-toggle-all');
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-msg');
+
+      let toastTimer = null;
+
+      /* =========================================
+         1. THEME SWITCH (LIGHT <-> PASTEL NIGHT)
+         ========================================= */
+      function setTheme(theme) {
+        const isDark = theme === 'dark';
+        htmlEl.setAttribute('data-theme', theme);
+        themeToggle.setAttribute('aria-checked', String(isDark));
+        lblLight.style.color = isDark ? 'var(--ink-muted)' : 'var(--ink-primary)';
+        lblDark.style.color = isDark ? 'var(--ink-primary)' : 'var(--ink-muted)';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+      });
+
+      /* =========================================
+         2. LIVE EMPHASIS FILTER TOGGLES
+         ========================================= */
+      function updateToggleAllLabel() {
+        const anyOn = Array.from(filterChips).some((c) => c.classList.contains('is-on'));
+        btnToggleAll.textContent = anyOn ? 'TẮT TẤT CẢ' : 'BẬT TẤT CẢ';
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const key = chip.getAttribute('data-filter');
+          const isNowOn = chip.classList.toggle('is-on');
+          chip.textContent = (isNowOn ? '✓ ' : '✕ ') + chip.textContent.replace(/^[✓✕]\s*/, '');
+          liveWrap.classList.toggle('off-' + key, !isNowOn);
+          updateToggleAllLabel();
+        });
+      });
+
+      btnToggleAll.addEventListener('click', () => {
+        const anyOn = Array.from(filterChips).some((c) => c.classList.contains('is-on'));
+        const targetOn = !anyOn;
+        filterChips.forEach((chip) => {
+          const key = chip.getAttribute('data-filter');
+          chip.classList.toggle('is-on', targetOn);
+          chip.textContent = (targetOn ? '✓ ' : '✕ ') + chip.textContent.replace(/^[✓✕]\s*/, '');
+          liveWrap.classList.toggle('off-' + key, !targetOn);
+        });
+        updateToggleAllLabel();
+      });
+
+      /* =========================================
+         3. MICRO-BOUNCE & TOAST + CLIPBOARD COPY
+         ========================================= */
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastBox.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.remove('show');
+        }, 2100);
+      }
+
+      function copyToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          console.error('Copy error:', err);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        btn.classList.remove('bounce-pop');
+        void btn.offsetWidth;
+        btn.classList.add('bounce-pop');
+      });
+
+      const SNIPPETS = {
+        strong: `/* 1. In đậm Highlight (Light & Pastel Night Dark) */
+[data-theme="light"] .vivi-msg strong { font-weight: 800; background: #EFE6FF; color: #3B235A; padding: 1px 6px; border-radius: 5px; }
+[data-theme="dark"]  .vivi-msg strong { font-weight: 800; background: #3D2C5E; color: #FFE599; padding: 1px 6px; border-radius: 5px; }`,
+
+        code: `/* 2. Inline Code */
+.vivi-msg code { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.88em; padding: 1px 6px; border-radius: 5px; }
+[data-theme="light"] .vivi-msg code { background: #EAE2F8; color: #3B235A; border: 1.5px solid rgba(59,35,90,0.28); }
+[data-theme="dark"]  .vivi-msg code { background: #1D152B; color: #9EC5FE; border: 1.5px solid rgba(226,212,255,0.35); }`,
+
+        mark: `/* 3. Bút dạ quang Vàng & Hồng */
+.vivi-msg mark { padding: 1px 6px; border-radius: 5px; }
+[data-theme="light"] .vivi-msg mark { background: #FFE599; color: #3B235A; }
+[data-theme="light"] .vivi-msg mark.pink { background: #FFD6E8; color: #3B235A; }
+[data-theme="dark"]  .vivi-msg mark { background: rgba(255,229,153,0.24); color: #FFE599; }
+[data-theme="dark"]  .vivi-msg mark.pink { background: rgba(242,162,198,0.26); color: #FFD6E8; }`,
+
+        kbd: `/* 4. Phím bấm Retro */
+.vivi-msg kbd { display: inline-block; font-family: 'Silkscreen', monospace; font-size: 0.78em; border-radius: 6px; padding: 2px 7px; cursor: pointer; transition: transform .08s, box-shadow .08s; }
+[data-theme="light"] .vivi-msg kbd { background: #FAF6EB; color: #3B235A; border: 2px solid #3B235A; box-shadow: 2px 2px 0 #3B235A; }
+[data-theme="dark"]  .vivi-msg kbd { background: #3C2D61; color: #FAF6EB; border: 2px solid #E2D4FF; box-shadow: 2px 2px 0 #8F6ED1; }
+.vivi-msg kbd:hover, .vivi-msg kbd:active { transform: translate(2px, 2px); box-shadow: 0 0 0 transparent; }`,
+
+        pill: `/* 5. Nhãn thông số Pixel */
+.vivi-msg .pill { display: inline-block; font-family: 'Silkscreen', monospace; font-size: 11px; border-radius: 9999px; padding: 2px 9px; }
+[data-theme="light"] .vivi-msg .pill { background: #E7D9FF; color: #3B235A; border: 1.5px solid #3B235A; }
+[data-theme="dark"]  .vivi-msg .pill { background: #3C2D61; color: #FAF6EB; border: 1.5px solid #C7A8FF; }`,
+
+        wavy: `/* 6. Gạch chân nét sóng */
+.vivi-msg u.wavy { text-decoration: underline wavy #F2A2C6 2px; text-underline-offset: 4px; }`,
+
+        em: `/* 7. In nghiêng dịu mắt */
+[data-theme="light"] .vivi-msg em { font-style: italic; color: #6B4897; }
+[data-theme="dark"]  .vivi-msg em { font-style: italic; color: #D7C4FA; }`,
+
+        del: `/* 8. Gạch ngang trêu đùa */
+[data-theme="light"] .vivi-msg del { opacity: 0.65; text-decoration: line-through #E07AA8 2px; }
+[data-theme="dark"]  .vivi-msg del { opacity: 0.65; text-decoration: line-through #F2A2C6 2px; }`
+      };
+
+      document.querySelectorAll('[data-copy-snippet]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-copy-snippet');
+          if (SNIPPETS[key]) {
+            copyToClipboard(SNIPPETS[key]);
+            showToast('Đã copy CSS cho kiểu ' + key.toUpperCase() + ' (✿ ˶ˆ꒳ˆ˵ )');
+          }
+        });
+      });
+
+      document.getElementById('btn-copy-all').addEventListener('click', () => {
+        const allCss = Object.values(SNIPPETS).join('\n\n');
+        copyToClipboard(allCss);
+        showToast('Đã copy trọn bộ CSS 8 kiểu nhấn nhá (Light + Dark) ദ്ദി(✿ ˉ͈̀꒳ˉ͈́ )✧');
+      });
+    })();
+  </script>
+</body>
+</html>

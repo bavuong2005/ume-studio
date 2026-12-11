@@ -1,0 +1,49 @@
+{
+  "target_channel": "your_channel",
+  "game_name": "",
+  "stream_title": "",
+  "dry_run": true,
+  "live_confirmed": false,
+  "burst_min_msgs": 3,
+  "burst_max_msgs": 6,
+  "min_interval_s": 20,
+  "max_interval_s": 45,
+  "rest_min_minutes": 4,
+  "rest_max_minutes": 8,
+  "max_messages_per_session": 60,
+  "max_duration_minutes": 90,
+  "max_reply_chars": 350,
+  "llm_max_tokens": 90,
+  "blocked_terms": [
+    "địt mẹ",
+    "đụ má",
+    "fuck",
+    "nigger"
+  ],
+  "slots": [
+    {
+      "slot_id": "slot_1",
+      "display_name": "Minh Chill",
+      "color_hex": "#00E676",
+      "personality": "Thân thiện, tích cực, nói tiếng Việt tự nhiên. Hỏi han và cổ vũ đúng ngữ cảnh; không bịa diễn biến stream.",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "slot_id": "slot_2",
+      "display_name": "Khang Cà Khịa",
+      "color_hex": "#FF6B6B",
+      "personality": "Hài hước, cà khịa nhẹ tình huống trong game. Không công kích cá nhân, xúc phạm hay nhắm vào đặc điểm riêng tư.",
+      "enabled": true,
+      "weight": 1.0
+    },
+    {
+      "slot_id": "slot_3",
+      "display_name": "Linh Phân Tích",
+      "color_hex": "#38BDF8",
+      "personality": "Bình tĩnh, thích phân tích chiến thuật game, góp ý ngắn gọn. Chỉ dựa trên ngữ cảnh được cung cấp, nói rõ khi chưa biết.",
+      "enabled": true,
+      "weight": 1.0
+    }
+  ]
+}

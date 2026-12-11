@@ -1,0 +1,25 @@
+{
+  "channel_login": "your_channel",
+  "bot_prefix": "!ai",
+  "persona_prompt": "Bạn là trợ lý thân thiện của kênh Twitch. Trả lời bằng tiếng Việt, ngắn gọn, tự nhiên.",
+  "channel_context": "Chưa có thông tin riêng về kênh. Không tự bịa lịch stream hoặc thông tin streamer.",
+  "dry_run": true,
+  "global_cooldown_s": 15,
+  "viewer_cooldown_s": 60,
+  "queue_max": 3,
+  "queue_ttl_s": 90,
+  "max_req_per_hour": 120,
+  "max_gen_per_session": 60,
+  "llm_max_tokens": 150,
+  "history_turns": 2,
+  "allow_mention": true,
+  "live_confirmed": false,
+  "max_reply_chars": 450,
+  "llm_timeout_s": 110,
+  "blocked_terms": [
+    "địt mẹ",
+    "đụ má",
+    "fuck",
+    "nigger"
+  ]
+}

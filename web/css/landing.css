@@ -1,0 +1,541 @@
+/* Landing Page styles — reuses Pastel OS & Midnight tokens exclusively. */
+html:has(body.landing-page) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.landing-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.landing-page) {
+    scroll-behavior: auto;
+  }
+}
+
+body.landing-page {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Topbar (0.75x compact, docked at top) */
+html[data-theme] header.landing-header {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 20;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 18px;
+  border-bottom: 2px solid var(--ink-border);
+  background-color: var(--bg-sidebar);
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme] .landing-header .landing-brand strong {
+  font-size: 18px;
+}
+
+html[data-theme] .landing-header .landing-brand .app-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+html[data-theme] .landing-header #theme-toggle {
+  width: 60px;
+  height: 30px;
+  flex: 0 0 60px;
+}
+
+.landing-header #theme-toggle::part(switch) {
+  transform: scale(.56);
+  transform-origin: top left;
+}
+
+.landing-header #nav-open-studio::part(button) {
+  min-width: 126px;
+  padding: 4px 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.landing-brand {
+  text-decoration: none;
+  color: var(--ink-primary);
+  flex: 0 0 auto;
+}
+
+.landing-brand strong {
+  font-family: 'Silkscreen', 'Space Grotesk', monospace;
+  font-size: 18px;
+  letter-spacing: .02em;
+}
+
+.landing-brand .app-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing-nav a {
+  text-decoration: none;
+  font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color .15s ease;
+}
+
+.landing-nav a:hover {
+  background: color-mix(in srgb, var(--ink-border) 22%, transparent);
+}
+
+.landing-nav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px 0 var(--accent-pink);
+}
+
+.landing-header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.landing-header-right #theme-switch {
+  margin-left: 0;
+}
+
+/* Main scroll area (scrollbar sits strictly between header and footer) */
+html[data-theme] body.landing-page main.landing-main {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 20px max(24px, calc((100% - 1180px) / 2)) 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+html[data-theme] body.landing-page main.landing-main > * {
+  flex-shrink: 0;
+}
+
+body.landing-page .os-window {
+  background: var(--bg-window);
+  border: 2px solid var(--ink-border);
+  box-shadow: 7px 8px 0 var(--shadow-hard);
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+[data-theme="dark"] body.landing-page .os-window {
+  box-shadow: 5px 5px 0 var(--shadow-hard);
+}
+
+body.landing-page .os-window>.os-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  margin: 0;
+  border-bottom: 2px solid var(--ink-border);
+  background-color: var(--bg-titlebar);
+  font-family: 'Silkscreen', 'Space Grotesk', monospace;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+/* Hero */
+.landing-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px;
+  align-items: stretch;
+}
+
+.landing-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.landing-badge {
+  align-self: flex-start;
+  font-family: 'Silkscreen', monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+.landing-title {
+  margin: 0;
+  font-family: 'Chakra Petch', 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--ink-primary);
+}
+
+.landing-desc {
+  margin: 0;
+  font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.landing-desc strong {
+  color: var(--ink-primary);
+}
+
+.landing-kbd-link {
+  text-decoration: none;
+  display: inline;
+  margin-right: 4px;
+}
+
+.landing-kbd-link kbd {
+  display: inline-block;
+  vertical-align: baseline;
+  position: relative;
+  top: -1px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+  padding: 1px 7px;
+  border: 2px solid var(--ink-border);
+  border-radius: 4px;
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+
+.landing-kbd-link:hover kbd {
+  background: var(--accent-pink);
+  color: #241B35;
+}
+
+.landing-kbd-link:active kbd {
+  transform: translate(2px, 2px);
+  box-shadow: 0 1px 0 var(--shadow-hard);
+}
+
+.landing-cta {
+  margin-top: 4px;
+  gap: 14px;
+}
+
+/* Interactive Vivi Preview Window */
+.landing-preview {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 5px 6px 0 var(--shadow-hard) !important;
+  background: var(--bg-surface-alt) !important;
+}
+
+.vivi-preview-feed {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 auto;
+  height: 235px;
+  overflow-y: auto;
+}
+
+@keyframes vivi-preview-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.vivi-msg {
+  padding: 10px 12px;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-window);
+  font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  animation: vivi-preview-in .22s ease-out both;
+}
+
+.vivi-msg.vivi-preview-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.vivi-msg.vivi-preview-row > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivi-msg {
+    animation: none;
+  }
+}
+
+.vivi-msg-role {
+  display: inline-block;
+  font-family: 'Silkscreen', monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  margin-bottom: 6px;
+  border: 1px solid var(--ink-border);
+  background: var(--bg-surface-alt);
+  color: var(--ink-muted);
+}
+
+.vivi-msg p {
+  margin: 0;
+}
+
+.vivi-msg strong {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #e9ddff;
+  color: #3b235a;
+}
+
+[data-theme="dark"] .vivi-msg strong {
+  background: #3D2C5E;
+  color: #FFE599;
+}
+
+.vivi-msg code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink-border) 22%, transparent);
+}
+
+.vivi-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 2px dashed var(--ink-border);
+  background: var(--bg-window);
+}
+
+.vivi-preview-bar small {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* 3 Feature Pillars */
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  scroll-margin-top: 84px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card h2 {
+  margin: 18px 18px 8px;
+  font-family: 'Chakra Petch', 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink-primary);
+}
+
+.feature-card p {
+  margin: 0 18px 20px;
+  font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.feature-card code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink-border) 22%, transparent);
+}
+
+/* Architecture & Vibe Strip */
+.landing-strip {
+  scroll-margin-top: 84px;
+}
+
+.strip-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.tech-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+html[data-theme] .skyline-slot label.skyline-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-top: 0;
+  padding: 0;
+  margin: 0;
+  gap: 14px;
+  font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+html[data-theme] .skyline-slot label.skyline-control>sakuga-toggle {
+  display: block;
+  margin: 0;
+  width: 78px;
+  height: 38px;
+  flex: 0 0 78px;
+}
+
+html[data-theme] .skyline-slot sakuga-toggle::part(switch) {
+  transform: scale(.7);
+  transform-origin: top left;
+}
+
+/* Taskbar Footer (docked flush at bottom, no scrollbar beside it) */
+.landing-taskbar {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 20;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border-top: 2px solid var(--ink-border);
+  background: var(--bg-sidebar);
+}
+
+.taskbar-brand {
+  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .landing-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .landing-header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .landing-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--ink-border);
+  }
+
+  body.landing-page main.landing-main {
+    padding: 18px 14px 28px;
+  }
+
+  .landing-hero-grid {
+    padding: 16px;
+  }
+
+  .landing-taskbar {
+    padding: 12px 14px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+/* Japanese font override on Landing Page */
+html[lang="ja"] body.landing-page .os-window > .os-titlebar,
+html[lang="ja"] body.landing-page .landing-badge,
+html[lang="ja"] body.landing-page .vivi-msg-role,
+html[lang="ja"] body.landing-page .taskbar-brand {
+  font-family: 'DotGothic16', 'Silkscreen', monospace;
+}
+
+html[lang="ja"] body.landing-page .landing-title,
+html[lang="ja"] body.landing-page .feature-card h2 {
+  font-family: 'Zen Maru Gothic', 'Chakra Petch', sans-serif;
+}

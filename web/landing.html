@@ -24,18 +24,30 @@
     <link rel="stylesheet" href="/static/css/typography-pastel.css?v=20261210-land287">
     <link rel="stylesheet" href="/static/css/theme-midnight.css?v=20261210-land287">
     <link rel="stylesheet" href="/static/css/landing.css?v=20261210-land287">
+    <link rel="stylesheet" href="/static/css/vivi-tour.css?v=20261214-ume8">
 </head>
 
 <body class="landing-page" id="top">
     <header class="landing-header">
         <a href="#top" class="app-brand landing-brand">
             <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
-                <rect x="5" y="10" width="50" height="38" rx="8" fill="var(--icon-paper)" stroke="var(--icon-line)"
-                    stroke-width="4" />
-                <path d="m16 23 8 7-8 7m14 0h10M24 49v7m-8 1h28" fill="none" stroke="var(--icon-line)" stroke-width="4"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                <path d="m51 2 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="var(--icon-star)" stroke="var(--icon-line)"
-                    stroke-width="2" />
+                <g fill="var(--icon-star, #F2A2C6)" stroke="var(--icon-line, #3B235A)" stroke-width="3.6" stroke-linejoin="round">
+                    <circle cx="31" cy="18.5" r="11.5" />
+                    <circle cx="44.8" cy="28.5" r="11.5" />
+                    <circle cx="39.5" cy="44.8" r="11.5" />
+                    <circle cx="22.5" cy="44.8" r="11.5" />
+                    <circle cx="17.2" cy="28.5" r="11.5" />
+                </g>
+                <g fill="var(--icon-star, #F2A2C6)">
+                    <circle cx="31" cy="18.5" r="9.7" />
+                    <circle cx="44.8" cy="28.5" r="9.7" />
+                    <circle cx="39.5" cy="44.8" r="9.7" />
+                    <circle cx="22.5" cy="44.8" r="9.7" />
+                    <circle cx="17.2" cy="28.5" r="9.7" />
+                    <circle cx="31" cy="33" r="12" />
+                </g>
+                <circle cx="31" cy="33" r="7.5" fill="#FFE599" stroke="var(--icon-line, #3B235A)" stroke-width="3" />
+                <path d="M53 5l2.2 6.2L61.4 13.4l-6.2 2.2L53 21.8l-2.2-6.2-6.2-2.2 6.2-2.2Z" fill="var(--icon-paper, #FAF6EB)" stroke="var(--icon-line, #3B235A)" stroke-width="2.2" stroke-linejoin="round" />
             </svg>
             <strong>UME STUDIO</strong>
         </a>
@@ -51,6 +63,7 @@
                 <sakuga-toggle id="theme-toggle" label="Dark mode"></sakuga-toggle>
                 <span data-i18n="theme_dark">TỐI</span>
             </div>
+            <button type="button" id="vivi-tour-btn" class="vivi-tour-trigger" data-dual="skip" data-i18n="tour_btn">✿ Hướng dẫn</button>
             <sakuga-button id="nav-open-studio" data-nav="/studio" data-i18n="nav_open_studio">Mở Studio →</sakuga-button>
         </div>
     </header>
@@ -65,9 +78,9 @@
             <div class="landing-hero-grid">
                 <div class="landing-hero-copy">
                     <span class="landing-badge">LOCAL STUDIO · MODAL GPU · GEMMA 4 31B</span>
-                    <h1 class="landing-title" data-i18n="land_title">Góc làm việc AI &amp; đồng hành livestream của riêng bạn.</h1>
+                    <h1 class="landing-title" data-i18n="land_title">Chào mừng trở lại studio của bạn. Vivi luôn ở đây.</h1>
                     <p class="landing-desc">
-                        <a href="/studio" class="landing-kbd-link"><kbd>Ume Studio</kbd></a> <span data-i18n="land_desc_after" data-i18n-html>kết hợp trợ lý <strong>Vivi</strong>, phòng chat giả lập 3 AI và bot Twitch trong một không gian Pastel OS dịu mắt, chạy gọn tại máy bạn.</span></p>
+                        <a href="/studio" class="landing-kbd-link"><kbd>Ume Studio</kbd></a> <span data-i18n="land_desc_after" data-i18n-html>kết hợp trợ lý <strong>Vivi</strong>, gói gọn trong một chiếc studio nhỏ với không gian Pastel OS dịu mắt, chạy gọn tại máy bạn.</span></p>
                 </div>
 
                 <section id="vivi" class="os-window landing-preview" aria-label="Xem trước hội thoại Vivi">
@@ -146,8 +159,10 @@
     <script src="/static/js/pastel-skyline-bg.js?v=20261210-land4"></script>
     <script src="/static/js/sakuga-auto-fx.js?v=20261210-land4"></script>
     <script src="/static/js/landing.js?v=20261210-land4"></script>
-    <script src="/static/js/i18n.js?v=20261210-land28"></script>
+    <script src="/static/js/i18n.js?v=20261214-ume3"></script>
     <script src="/static/js/vivi-reactions.js?v=20261210-land28"></script>
+    <script src="/static/js/vivi-tour.js?v=20261214-ume8"></script>
+    <script src="/static/js/vivi-tour-scripts.js?v=20261213-tour2"></script>
 </body>
 
 </html>

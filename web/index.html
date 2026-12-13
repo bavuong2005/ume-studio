@@ -17,23 +17,36 @@
     <link rel="stylesheet" href="/static/css/fonts.css?v=20261210-ui46">
     <link rel="stylesheet" href="/static/css/base.css?v=20261210-ui46">
     <link rel="stylesheet" href="/static/css/theme-pastel.css?v=20261210-ui46">
-    <link rel="stylesheet" href="/static/css/layout.css?v=20261210-ui46">
+    <link rel="stylesheet" href="/static/css/layout.css?v=20261214-ume7">
     <link id="pastel-google-fonts"
         href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=DotGothic16&amp;family=JetBrains+Mono:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Silkscreen:wght@400;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="/static/css/typography-pastel.css?v=20261210-ui46">
     <link rel="stylesheet" href="/static/css/theme-midnight.css?v=20261210-ui46">
+    <link rel="stylesheet" href="/static/css/vivi-tour.css?v=20261214-ume8">
+    <link rel="stylesheet" href="/static/css/vivi-manual.css?v=20261214-ume2">
 </head>
 
 <body>
     <header><strong
             class="app-brand"><svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
-                <rect x="5" y="10" width="50" height="38" rx="8" fill="var(--icon-paper)" stroke="var(--icon-line)"
-                    stroke-width="4" />
-                <path d="m16 23 8 7-8 7m14 0h10M24 49v7m-8 1h28" fill="none" stroke="var(--icon-line)" stroke-width="4"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                <path d="m51 2 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="var(--icon-star)" stroke="var(--icon-line)"
-                    stroke-width="2" />
+                <g fill="var(--icon-star, #F2A2C6)" stroke="var(--icon-line, #3B235A)" stroke-width="3.6" stroke-linejoin="round">
+                    <circle cx="31" cy="18.5" r="11.5" />
+                    <circle cx="44.8" cy="28.5" r="11.5" />
+                    <circle cx="39.5" cy="44.8" r="11.5" />
+                    <circle cx="22.5" cy="44.8" r="11.5" />
+                    <circle cx="17.2" cy="28.5" r="11.5" />
+                </g>
+                <g fill="var(--icon-star, #F2A2C6)">
+                    <circle cx="31" cy="18.5" r="9.7" />
+                    <circle cx="44.8" cy="28.5" r="9.7" />
+                    <circle cx="39.5" cy="44.8" r="9.7" />
+                    <circle cx="22.5" cy="44.8" r="9.7" />
+                    <circle cx="17.2" cy="28.5" r="9.7" />
+                    <circle cx="31" cy="33" r="12" />
+                </g>
+                <circle cx="31" cy="33" r="7.5" fill="#FFE599" stroke="var(--icon-line, #3B235A)" stroke-width="3" />
+                <path d="M53 5l2.2 6.2L61.4 13.4l-6.2 2.2L53 21.8l-2.2-6.2-6.2-2.2 6.2-2.2Z" fill="var(--icon-paper, #FAF6EB)" stroke="var(--icon-line, #3B235A)" stroke-width="2.2" stroke-linejoin="round" />
             </svg>UME STUDIO</strong>
         <span id="gpu-badge" class="gpu-badge" data-state="unknown" role="status" aria-live="polite"><i
                 aria-hidden="true"></i><span id="gpu-badge-text" data-i18n="gpu_unknown">GPU chưa kiểm tra</span></span>
@@ -44,6 +57,7 @@
         </div>
         <div id="theme-switch"><span data-i18n="theme_light">S&#xC1;NG</span><sakuga-toggle id="theme-toggle"
                 label="Dark mode"></sakuga-toggle><span data-i18n="theme_dark">T&#x1ED0;I</span></div>
+        <button type="button" id="vivi-tour-btn" class="vivi-tour-trigger" data-dual="skip" data-i18n="tour_btn">✿ Hướng dẫn</button>
         <sakuga-button id="nav-open-landing" data-nav="/" data-i18n="nav_open_landing">Landing Page &#x2192;</sakuga-button>
     </header>
     <div class="layout">
@@ -68,10 +82,8 @@
             <p id="notice" role="status" aria-live="polite"></p>
             <section id="chatbot" aria-label="AI Chatbot">
                 <article class="hero">
-                    <div class="row"><b>UME / TERMINAL STUDIO</b><button id="hero-replay" data-i18n="hero_replay">Phát lại</button><button
-                            id="hero-stop" data-i18n="hero_stop">Dừng</button></div>
-                    <h1 data-i18n="hero_h1" data-i18n-html>Ý tưởng của bạn.<br>Không gian để xây.</h1>
-                    <p data-i18n="hero_sub">KHÁM PHÁ UME STUDIO</p>
+                    <div class="row"><b>UME / TERMINAL STUDIO</b><button id="hero-replay" class="hero-replay-btn" data-dual="skip" data-i18n-title="hero_replay" title="Phát lại" aria-label="Phát lại"><span class="hero-replay-icon" aria-hidden="true">⟳</span></button></div>
+                    <h1 data-i18n="hero_h1" data-i18n-html>Vivi đã sẵn sàng ra trận! ✿</h1>
                     <div id="presets" class="row"></div>
                     <p id="hero-preview">Đọc. Hiểu. Xây dựng.</p><small>31B / Q4_K_M · L4 · CONTEXT 8192</small>
                 </article>
@@ -98,27 +110,27 @@
                         <h2>LIVE CHAT MONITOR</h2>
                         <div id="va-feed" class="feed"></div>
                         <p id="va-context"></p>
-                        <form id="cue-form"><label>Tình huống vừa xảy ra<input id="va-cue"
-                                    maxlength="600"></label><button id="cue-send">Gửi</button></form><small>Ngữ cảnh cho
+                        <form id="cue-form"><label><span data-i18n="va_cue_label">Tình huống vừa xảy ra</span><input id="va-cue"
+                                    maxlength="600"></label><button id="cue-send" data-i18n="va_cue_send">Gửi</button></form><small data-i18n="va_cue_hint">Ngữ cảnh cho
                             lượt kế tiếp. Worker chạy độc lập; đóng trang không dừng worker.</small>
                     </article>
                     <article>
                         <h2>CONTROL DECK</h2>
                         <div class="row" role="tablist" aria-label="Control Deck"><button role="tab"
-                                data-va-tab="accounts">Tài khoản (3)</button><button role="tab"
-                                data-va-tab="personas">Nhân vật & Kênh</button><button role="tab"
-                                data-va-tab="cost">Nhịp & Chi phí</button></div>
+                                data-va-tab="accounts" data-i18n="va_tab_accounts">Tài khoản (3)</button><button role="tab"
+                                data-va-tab="personas" data-i18n="va_tab_personas">Nhân vật & Kênh</button><button role="tab"
+                                data-va-tab="cost" data-i18n="va_tab_cost">Nhịp & Chi phí</button></div>
                         <div id="va-accounts" role="tabpanel"></div>
                         <div id="va-personas" role="tabpanel" hidden></div>
-                        <div id="va-cost" role="tabpanel" hidden></div><button id="va-save">Lưu cấu
-                            hình</button><small>Save lưu dry-run. Start dùng cả thay đổi chưa Save.</small>
+                        <div id="va-cost" role="tabpanel" hidden></div><button id="va-save" data-i18n="va_save_btn">Lưu cấu
+                            hình</button><small data-i18n="va_save_hint">Save lưu dry-run. Start dùng cả thay đổi chưa Save.</small>
                     </article>
                 </div>
             </section>
             <section id="twitch-v1" hidden aria-label="Twitch Bot">
                 <div class="row tw-header">
-                    <h1>Trợ lý trên kênh Twitch</h1>
-                    <div class="row"><button id="tw-refresh">Cập nhật trạng thái</button><button id="tw-stop">Dừng
+                    <h1 data-i18n="tw_title">Trợ lý trên kênh Twitch</h1>
+                    <div class="row"><button id="tw-refresh" data-i18n="tw_refresh">Cập nhật trạng thái</button><button id="tw-stop" data-i18n="tw_stop">Dừng
                             bot</button></div>
                 </div>
                 <div class="tw-status-strip">
@@ -128,45 +140,45 @@
                 <div class="tw-grid">
                     <div class="tw-col-main">
                         <details open>
-                            <summary>2 / Kênh, cá tính và giới hạn</summary>
+                            <summary><span data-i18n="tw_sec2">2 / Kênh, cá tính và giới hạn</span></summary>
                             <form id="tw-config"></form>
                         </details>
                     </div>
                     <div class="tw-col-side">
                         <details open>
-                            <summary>1 / Kết nối tài khoản bot</summary>
+                            <summary><span data-i18n="tw_sec1">1 / Kết nối tài khoản bot</span></summary>
                             <p id="tw-account"></p>
-                            <div class="row"><button id="tw-connect">Chuẩn bị đăng nhập Twitch</button><button
-                                    id="tw-revoke">Hủy đăng nhập / Xóa kết nối local</button></div>
-                            <a id="tw-oauth" target="_blank" rel="noopener noreferrer" hidden>Mở Twitch để đăng nhập</a>
+                            <div class="row"><button id="tw-connect" data-i18n="tw_connect">Chuẩn bị đăng nhập Twitch</button><button
+                                    id="tw-revoke" data-i18n="tw_revoke">Hủy đăng nhập / Xóa kết nối local</button></div>
+                            <a id="tw-oauth" target="_blank" rel="noopener noreferrer" hidden data-i18n="tw_oauth_link">Mở Twitch để đăng nhập</a>
                         </details>
                         <details>
-                            <summary>3 / Thử luồng gọi bot offline</summary>
-                            <label>Câu hỏi thử<input id="tw-question" value="Lịch stream của kênh là gì?"></label>
-                            <button id="tw-preview">Xem preview offline</button>
+                            <summary data-i18n="tw_sec3">3 / Thử luồng gọi bot offline</summary>
+                            <label><span data-i18n="tw_question">Câu hỏi thử</span><input id="tw-question" value="Lịch stream của kênh là gì?"></label>
+                            <button id="tw-preview" data-i18n="tw_preview_btn">Xem preview offline</button>
                             <pre id="tw-preview-output"></pre>
                         </details>
                         <article class="tw-launch-card">
-                            <label><input type="checkbox" id="tw-live">Tôi cho phép gửi công khai và gọi GPU khi tắt
-                                dry-run.</label>
-                            <button id="tw-start">Bắt đầu bot</button>
+                            <label><input type="checkbox" id="tw-live"><span data-i18n="tw_live_ack">Tôi cho phép gửi công khai và gọi GPU khi tắt
+                                dry-run.</span></label>
+                            <button id="tw-start" data-i18n="tw_start">Bắt đầu bot</button>
                             <pre id="tw-stats"></pre>
-                            <small>Blocklist chỉ giảm rủi ro. LIVE yêu cầu tắt Shared Chat và có thể phát sinh phí GPU.</small>
+                            <small data-i18n="tw_disclaimer">Blocklist chỉ giảm rủi ro. LIVE yêu cầu tắt Shared Chat và có thể phát sinh phí GPU.</small>
                         </article>
                     </div>
                 </div>
             </section>
         </main>
     </div>
-    <script src="/static/js/i18n.js?v=20261211-language"></script>
-    <script src="/static/js/state.js?v=20261211-language"></script>
+    <script src="/static/js/i18n.js?v=20261214-ume3"></script>
+    <script src="/static/js/state.js?v=20261214-ume4"></script>
     <script src="/static/js/api.js?v=20261210-ui46"></script>
     <script src="/static/js/markdown.js?v=20261210-ui46"></script>
     <script src="/static/js/vivi-emotes.js?v=20261210-ui46"></script>
-    <script src="/static/js/workspaces/chatbot.js?v=20261210-ui46"></script>
+    <script src="/static/js/workspaces/chatbot.js?v=20261214-ume3"></script>
     <script src="/static/js/math-renderer.js?v=20261210-math1"></script>
-    <script src="/static/js/workspaces/virtual_audience.js?v=20261210-ui46"></script>
-    <script src="/static/js/workspaces/twitch_v1.js?v=20261210-ui46"></script>
+    <script src="/static/js/workspaces/virtual_audience.js?v=20261213-tour4"></script>
+    <script src="/static/js/workspaces/twitch_v1.js?v=20261213-tour4"></script>
     <script src="/static/vendor/sakuga/button.js"></script>
     <script src="/static/vendor/sakuga/radio.js"></script>
     <script src="/static/vendor/sakuga/slider.js"></script>
@@ -177,12 +189,15 @@
     <script src="/static/vendor/sakuga/progress.js"></script>
     <script src="/static/vendor/sakuga/toast.js"></script>
     <script src="/static/vendor/sakuga/tooltip.js"></script>
-    <script src="/static/js/ui-pastel-sakuga.js?v=20261210-ui46"></script>
+    <script src="/static/js/ui-pastel-sakuga.js?v=20261214-ume4"></script>
     <script src="/static/js/pastel-skyline-bg.js?v=20261210-ui46"></script>
-    <script src="/static/js/sakuga-auto-fx.js?v=20261210-ui46"></script>
-    <script src="/static/js/hero-motion.js?v=20261210-ui46"></script>
-    <script src="/static/js/app.js?v=20261210-ui46"></script>
+    <script src="/static/js/sakuga-auto-fx.js?v=20261214-ume8"></script>
+    <script src="/static/js/hero-motion.js?v=20261214-ume6"></script>
+    <script src="/static/js/app.js?v=20261213-route1"></script>
     <script src="/static/js/vivi-reactions.js?v=20261210-ui46"></script>
+    <script src="/static/js/vivi-tour.js?v=20261214-ume8"></script>
+    <script src="/static/js/vivi-tour-scripts.js?v=20261213-tour2"></script>
+    <script src="/static/js/vivi-manual.js?v=20261214-ume1"></script>
 </body>
 
 </html>

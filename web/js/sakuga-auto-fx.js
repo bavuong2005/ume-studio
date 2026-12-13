@@ -39,7 +39,7 @@
   }
   function control(e) {
     const el = e.target.closest?.('button,summary');
-    if (!el || el.disabled || el.closest('sakuga-button,sakuga-toggle,sakuga-tabs,sakuga-radio') || el.classList.contains('control-source') || el.classList.contains('vivi-companion-btn')) return null;
+    if (!el || el.disabled || el.closest('sakuga-button,sakuga-toggle,sakuga-tabs,sakuga-radio') || el.classList.contains('control-source') || el.classList.contains('vivi-companion-btn') || el.classList.contains('hero-replay-btn') || el.classList.contains('vivi-tour-dot')) return null;
     return el;
   }
   function move(el, target) {

@@ -152,6 +152,12 @@ def create_app(backend=None):
             return JSONResponse({'phase': 1, 'message': 'Frontend sẽ được tạo ở Phase 2.', 'api': '/docs'})
         return FileResponse(path)
 
+    @app.get('/studio/{workspace}')
+    def studio_workspace(workspace: str):
+        if workspace not in {'chatbot', 'virtual-audience', 'twitch-v1'}:
+            raise HTTPException(404, 'Không tìm thấy workspace.')
+        return studio()
+
     @app.get('/api/gpu/status')
     def gpu_status():
         return backend.gpu_status()

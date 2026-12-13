@@ -191,12 +191,17 @@ window.SakugaUI = {
   },
   styleShadow(el){if(!el.shadowRoot||el.shadowRoot.querySelector('[data-app-style]'))return;const style=document.createElement('style');style.dataset.appStyle='true';style.textContent=`canvas.back{position:fixed;left:0;top:0;width:100vw;height:100vh}
     :host-context(:is([data-theme="light"],[data-theme="dark"])){font-family:var(--font-body);font-weight:700}
-    :host-context(:is([data-theme="light"],[data-theme="dark"])) :is(button,input,label,.tip,.pct,.toast,.msg){font-family:var(--font-body);font-weight:700;font-style:normal}`;el.shadowRoot.append(style);if(el.localName==='sakuga-input'){const f=document.createElement('style');f.dataset.appStyle='focus';f.textContent='input:focus-visible,input:focus{outline:none}input:focus{border-color:var(--sk-acc)}';el.shadowRoot.append(f)}},
+    :host-context(:is([data-theme="light"],[data-theme="dark"])) :is(button,input,label,.tip,.pct,.toast,.msg){font-family:var(--font-body);font-weight:700;font-style:normal}`;el.shadowRoot.append(style);if(el.localName==='sakuga-input'){const f=document.createElement('style');f.dataset.appStyle='focus';f.textContent='input:focus-visible,input:focus{outline:none}input:focus{border-color:var(--sk-acc)}';el.shadowRoot.append(f)}if(el.localName==='sakuga-checkbox'){const cb=document.createElement('style');cb.dataset.appStyle='cb-center';cb.textContent='.box{box-sizing:border-box;display:flex;align-items:center;justify-content:center}.box svg{width:15px;height:15px;display:block;flex:none}';el.shadowRoot.append(cb)}},
   syncPairs(){
     for(const[n,p]of this.pairs){
       if(!n.isConnected){this.pairs.delete(n);continue}
       this.styleShadow(p);if(p.disabled!==n.disabled)p.disabled=n.disabled;
       if(n.tagName==='BUTTON'&&p.textContent!==n.textContent)p.textContent=n.textContent;
+    }
+    if(this.tabs&&this.tabs.shadowRoot){
+      const src=[...document.querySelectorAll('[data-va-tab]')];
+      const dst=[...this.tabs.shadowRoot.querySelectorAll('[role="tab"],button')];
+      src.forEach((b,i)=>{if(dst[i]&&dst[i].textContent!==b.textContent)dst[i].textContent=b.textContent});
     }
     this.syncGroups();
   },

@@ -1663,3 +1663,146 @@ html[data-theme] #sidebar label.skyline-control > sakuga-toggle::part(switch) {
   transform: scale(.58);
   transform-origin: top left;
 }
+
+/* Compact Dry-run toggle sitting right beside its label in Twitch Bot */
+html[data-theme] main #tw-config > label:has(> sakuga-toggle) {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: auto !important;
+  justify-self: start !important;
+  margin: 6px 0 !important;
+}
+html[data-theme] main #tw-config > label:has(> sakuga-toggle) > sakuga-toggle {
+  display: inline-block !important;
+  margin: 0 !important;
+  width: 52px !important;
+  height: 26px !important;
+  flex: 0 0 52px !important;
+}
+html[data-theme] main #tw-config sakuga-toggle::part(switch) {
+  transform: scale(0.48) !important;
+  transform-origin: top left !important;
+}
+
+/* Compact Sakuga-styled Hero Replay button (bounce + 360 spin, no burst) */
+.hero-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ink-border, #3B235A);
+  background: var(--bg-window, #FAF6EB);
+  color: var(--ink-primary, #3B235A);
+  box-shadow: 3px 3px 0 var(--shadow-hard, #3B235A);
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.16s ease;
+}
+
+.hero-replay-btn:hover {
+  background: var(--accent-pink, #F2A2C6);
+  color: #241738;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-hard, #3B235A);
+}
+
+.hero-replay-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow-hard, #3B235A);
+}
+
+[data-theme="dark"] .hero-replay-btn {
+  background: #3C2D61;
+  color: #FAF6EB;
+  border-color: #D7C4FA;
+  box-shadow: 3px 3px 0 #7859B8;
+}
+
+[data-theme="dark"] .hero-replay-btn:hover {
+  background: #F2A2C6;
+  color: #241738;
+  border-color: #241738;
+}
+
+.hero-replay-icon {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.hero-replay-btn.is-spinning {
+  animation: hero-btn-bounce 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.hero-replay-btn.is-spinning .hero-replay-icon {
+  animation: hero-icon-spin 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hero-btn-bounce {
+  0%   { transform: scale(1, 1); }
+  25%  { transform: scale(1.16, 0.84) translateY(2px); }
+  55%  { transform: scale(0.92, 1.12) translateY(-3px); }
+  80%  { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes hero-icon-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-replay-btn.is-spinning,
+  .hero-replay-btn.is-spinning .hero-replay-icon {
+    animation: none;
+  }
+}
+
+/* ---- 2-Column Hero Card Grid (Left: copy & presets, Right: Vivi + bubbles) ---- */
+html[data-theme] .hero:not(.is-collapsed) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 46%);
+  column-gap: 24px;
+  align-items: start;
+}
+
+html[data-theme] .hero:not(.is-collapsed) > .os-titlebar {
+  grid-column: 1 / -1;
+}
+
+html[data-theme] .hero:not(.is-collapsed) > :not(.os-titlebar):not(.vivi-companion) {
+  grid-column: 1;
+  max-width: 100% !important;
+}
+
+html[data-theme] .hero:not(.is-collapsed) > .vivi-companion {
+  position: static !important;
+  inset: auto !important;
+  grid-column: 2;
+  grid-row: 2 / span 6;
+  align-self: start;
+  min-width: 0;
+  max-height: 240px;
+}
+
+html[data-theme] .hero:not(.is-collapsed) .vivi-companion-av {
+  width: 184px;
+  height: 184px;
+}
+
+@media (max-width: 960px) {
+  html[data-theme] .hero:not(.is-collapsed) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme] .hero:not(.is-collapsed) > .vivi-companion {
+    grid-column: 1;
+    grid-row: auto;
+    max-height: none;
+  }
+}

@@ -1,0 +1,265 @@
+/* ==========================================================================
+   UME STUDIO — VIVI_MANUAL (Layer 2: Non-blocking Pastel OS Drawer)
+   ========================================================================== */
+
+.vivi-manual-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-border, #3B235A);
+  background: var(--accent-pink, #F2A2C6) !important;
+  color: #241738 !important;
+  font: 700 11.5px/1.4 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  box-shadow: 2px 2px 0 var(--shadow-hard, #3B235A);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.vivi-manual-badge:hover {
+  transform: translate(-1px, -1px);
+}
+
+[data-theme="dark"] .vivi-manual-badge {
+  background: #F2A2C6 !important;
+  color: #241738 !important;
+  border-color: #241738 !important;
+  box-shadow: 2px 2px 0 #8F6ED1;
+}
+
+/* Non-blocking floating Pastel OS Window anchored to right */
+.vivi-manual-drawer {
+  position: fixed;
+  top: 86px;
+  right: 20px;
+  width: min(390px, calc(100vw - 28px));
+  max-height: calc(100vh - 108px);
+  display: flex;
+  flex-direction: column;
+  z-index: 8800;
+  background: var(--bg-window, #FAF6EB);
+  color: var(--ink-primary, #3B235A);
+  border: 2px solid var(--ink-border, #3B235A);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--shadow-hard, #3B235A);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(24px);
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vivi-manual-drawer.is-open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.vivi-manual-drawer.is-dragging {
+  transition: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-theme="dark"] .vivi-manual-drawer {
+  background: #2A2044;
+  color: #FAF6EB;
+  border-color: #E2D4FF;
+  box-shadow: 5px 5px 0 #7859B8;
+}
+
+.vivi-manual-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: var(--bg-titlebar, #C7A8FF);
+  color: #241738;
+  border-bottom: 2px solid var(--ink-border, #3B235A);
+  font: 700 12.5px/1.4 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.vivi-manual-drawer.is-dragging .vivi-manual-titlebar {
+  cursor: grabbing;
+}
+
+.vivi-manual-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vivi-manual-grip {
+  opacity: 0.65;
+  font-size: 13px;
+  letter-spacing: -1px;
+}
+
+[data-theme="dark"] .vivi-manual-titlebar {
+  background: #C7A8FF;
+  color: #241738;
+  border-bottom-color: #241738;
+}
+
+.vivi-manual-close {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid #241738 !important;
+  background: #FAF6EB !important;
+  color: #241738 !important;
+  font: 700 15px/1 monospace;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.vivi-manual-body {
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vivi-manual-heading {
+  margin: 0;
+  font: 800 15px/1.35 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+}
+
+.vivi-manual-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 500 13px/1.55 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink-muted, #6E5494);
+}
+
+[data-theme="dark"] .vivi-manual-steps {
+  color: #D7C4FA;
+}
+
+.vivi-manual-steps strong {
+  color: var(--ink-primary, #3B235A);
+}
+
+[data-theme="dark"] .vivi-manual-steps strong {
+  color: #FFE599;
+}
+
+.vivi-manual-steps code {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.35;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-surface-alt, #EFE6FF);
+  color: var(--ink-primary, #3B235A);
+  border: 1px solid var(--ink-border, #3B235A);
+}
+
+[data-theme="dark"] .vivi-manual-steps code {
+  background: #382854;
+  color: #FAF6EB;
+  border-color: #C7A8FF;
+}
+
+.vivi-manual-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--ink-border, #3B235A);
+  background: var(--accent-blue, #9EC5FE);
+  color: #241738 !important;
+  font: 700 12.5px/1.3 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--shadow-hard, #3B235A);
+}
+
+.vivi-manual-samples {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vivi-manual-sample {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--ink-border, #3B235A);
+  background: var(--bg-surface-alt, #EFE6FF);
+}
+
+[data-theme="dark"] .vivi-manual-sample {
+  background: #1D152B;
+  border-color: #C7A8FF;
+}
+
+.vivi-manual-sample code {
+  font: 600 12px/1.35 'JetBrains Mono', Consolas, monospace;
+  overflow-wrap: anywhere;
+  color: var(--ink-primary, #3B235A);
+}
+
+[data-theme="dark"] .vivi-manual-sample code {
+  color: #FAF6EB;
+}
+
+.vivi-manual-copy {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink-border, #3B235A);
+  background: var(--accent-pink, #F2A2C6) !important;
+  color: #241738 !important;
+  font: 700 11.5px/1.3 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow-hard, #3B235A);
+}
+
+.vivi-manual-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--ink-border, #3B235A);
+  background: rgba(242, 162, 198, 0.16);
+  font: 600 12.5px/1.45 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-theme="dark"] .vivi-manual-tip {
+  border-color: #FFE599;
+  background: rgba(255, 229, 153, 0.1);
+  color: #FAF6EB;
+}
+
+.vivi-manual-tip img {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivi-manual-drawer {
+    transition-duration: 0.08s;
+  }
+}

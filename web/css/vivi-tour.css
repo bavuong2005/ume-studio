@@ -1,0 +1,447 @@
+/* ==========================================================================
+   UME STUDIO — Vivi Guided Tour (Layer 1)
+   Pastel OS Light (#FAF6EB / #3B235A) & Midnight Dark (#241B35 / #C8B6FF / #FAF6EB)
+   3-Layer Transform · SVG Spotlight · Unified Vivi + Dialogue Cluster
+   ========================================================================== */
+
+.vivi-tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.vivi-tour-root.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vivi-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: auto;
+  z-index: 9001;
+}
+
+.vivi-tour-backdrop-fill {
+  fill: rgba(36, 23, 56, 0.56);
+  transition: fill 0.25s ease;
+}
+
+[data-theme="dark"] .vivi-tour-backdrop-fill {
+  fill: rgba(12, 8, 24, 0.74);
+}
+
+#tour-spotlight-hole {
+  transition:
+    x 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    y 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vivi-tour-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9002;
+  pointer-events: none;
+  border-radius: 12px;
+  border: 2.5px solid #F2A2C6;
+  box-shadow:
+    0 0 0 3px rgba(242, 162, 198, 0.28),
+    0 0 18px rgba(242, 162, 198, 0.45);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+[data-theme="dark"] .vivi-tour-ring {
+  border-color: #FFE599;
+  box-shadow:
+    0 0 0 3px rgba(255, 229, 153, 0.24),
+    0 0 20px rgba(200, 182, 255, 0.52);
+}
+
+/* ==========================================================================
+   3-Layer CSS Transform Architecture for Vivi Full-Body Actor
+   ========================================================================== */
+
+.vivi-tour-mover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9020;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vivi-tour-flipper {
+  transform-origin: center center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vivi-tour-actor {
+  position: relative;
+  display: inline-block;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: vivi-tour-breathe 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(36, 23, 56, 0.28));
+}
+
+[data-theme="dark"] .vivi-tour-actor {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+}
+
+.vivi-tour-actor img {
+  display: block;
+  height: 210px;
+  width: auto;
+  max-height: 32vh;
+  pointer-events: none;
+}
+
+.vivi-tour-mover.is-dock .vivi-tour-actor img {
+  height: 155px;
+}
+
+.vivi-tour-actor.is-poked {
+  animation: vivi-tour-poke 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vivi-tour-breathe {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-5px) scale(1.01, 0.99); }
+}
+
+@keyframes vivi-tour-poke {
+  0%   { transform: scale(1, 1) translateY(0); }
+  22%  { transform: scale(1.14, 0.86) translateY(6px); }
+  48%  { transform: scale(0.92, 1.1) translateY(-10px); }
+  72%  { transform: scale(1.04, 0.96) translateY(2px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+
+/* Smart-flip Poke Speech Bubble (fixed viewport coords, never clipped) */
+.vivi-tour-poke-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 190px;
+  max-width: 260px;
+  padding: 9px 13px;
+  background: #FAF6EB;
+  color: #3B235A;
+  border: 2px solid #3B235A;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #3B235A;
+  font: 700 12.5px/1.45 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 9040;
+}
+
+.vivi-tour-poke-bubble.is-visible {
+  opacity: 1;
+}
+
+[data-theme="dark"] .vivi-tour-poke-bubble {
+  background: #241B35;
+  color: #FAF6EB;
+  border-color: #C8B6FF;
+  box-shadow: 3px 3px 0 #7859B8;
+}
+
+/* ==========================================================================
+   Pastel OS Dialogue Box — Anchored next to Vivi in Dark Region
+   ========================================================================== */
+
+.vivi-tour-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(370px, calc(100vw - 24px));
+  z-index: 9030;
+  pointer-events: auto;
+  background: #FAF6EB;
+  color: #3B235A;
+  border: 2px solid #3B235A;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #3B235A;
+  overflow: visible;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .vivi-tour-dialog {
+  background: #241B35;
+  color: #FAF6EB;
+  border-color: #C8B6FF;
+  box-shadow: 4px 4px 0 #7859B8;
+}
+
+/* Speech tail pointing toward Vivi */
+.vivi-tour-dialog::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #FAF6EB;
+  border-left: 2px solid #3B235A;
+  border-bottom: 2px solid #3B235A;
+  top: 48px;
+  display: none;
+}
+
+[data-theme="dark"] .vivi-tour-dialog::before {
+  background: #241B35;
+  border-color: #C8B6FF;
+}
+
+.vivi-tour-dialog[data-tail="left"]::before {
+  display: block;
+  left: -8px;
+  transform: rotate(45deg);
+}
+
+.vivi-tour-dialog[data-tail="right"]::before {
+  display: block;
+  right: -8px;
+  transform: rotate(-135deg);
+}
+
+.vivi-tour-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #C7A8FF;
+  color: #241738;
+  border-bottom: 2px solid #3B235A;
+  border-radius: 8px 8px 0 0;
+  font: 700 11.5px/1.4 'JetBrains Mono', Consolas, monospace;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="dark"] .vivi-tour-titlebar {
+  background: #382854;
+  color: #FAF6EB;
+  border-bottom-color: #C8B6FF;
+}
+
+.vivi-tour-step-badge {
+  background: #FAF6EB;
+  color: #3B235A;
+  padding: 2px 9px;
+  border: 1.5px solid #3B235A;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+[data-theme="dark"] .vivi-tour-step-badge {
+  background: #241B35;
+  color: #FFE599;
+  border-color: #C8B6FF;
+}
+
+.vivi-tour-skip {
+  background: transparent !important;
+  border: 1.5px solid #3B235A !important;
+  color: #241738 !important;
+  border-radius: 16px;
+  padding: 2px 10px;
+  font: 700 11.5px/1.4 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .vivi-tour-skip {
+  border-color: #C8B6FF !important;
+  color: #FAF6EB !important;
+}
+
+.vivi-tour-body {
+  padding: 13px 15px 10px;
+}
+
+.vivi-tour-title {
+  margin: 0 0 6px;
+  font: 800 15.5px/1.35 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  color: #3B235A;
+}
+
+[data-theme="dark"] .vivi-tour-title {
+  color: #FAF6EB;
+}
+
+.vivi-tour-desc {
+  margin: 0;
+  font: 500 13px/1.55 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  color: #4E3473;
+}
+
+[data-theme="dark"] .vivi-tour-desc {
+  color: #E7DCFF;
+}
+
+.vivi-tour-desc strong {
+  color: #3B235A;
+  font-weight: 800;
+}
+
+[data-theme="dark"] .vivi-tour-desc strong {
+  color: #FFE599;
+}
+
+.vivi-tour-desc code,
+.vivi-tour-desc kbd {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.35;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid #3B235A;
+  background: #EFE6FF;
+  color: #3B235A;
+}
+
+[data-theme="dark"] .vivi-tour-desc code,
+[data-theme="dark"] .vivi-tour-desc kbd {
+  background: #382854;
+  color: #FAF6EB;
+  border-color: #C8B6FF;
+}
+
+.vivi-tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 15px 13px;
+}
+
+.vivi-tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.vivi-tour-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 99px;
+  border: 1.5px solid #3B235A;
+  background: transparent;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease, transform 0.15s ease;
+}
+
+.vivi-tour-dot:hover:not(.is-active) {
+  background: rgba(242, 162, 198, 0.55);
+  transform: scale(1.2);
+}
+
+.vivi-tour-dot.is-active {
+  width: 20px;
+  background: #F2A2C6;
+}
+
+[data-theme="dark"] .vivi-tour-dot {
+  border-color: #C8B6FF;
+}
+
+.vivi-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.vivi-tour-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid #3B235A;
+  font: 700 12.5px/1.3 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  background: #EFE6FF;
+  color: #3B235A;
+  box-shadow: 2px 2px 0 #3B235A;
+}
+
+.vivi-tour-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.vivi-tour-btn.is-primary {
+  background: #F2A2C6;
+  color: #241738;
+}
+
+[data-theme="dark"] .vivi-tour-btn {
+  background: #3C2D61;
+  color: #FAF6EB;
+  border-color: #C8B6FF;
+  box-shadow: 2px 2px 0 #7859B8;
+}
+
+[data-theme="dark"] .vivi-tour-btn.is-primary {
+  background: #F2A2C6;
+  color: #241738;
+  border-color: #241738;
+}
+
+.vivi-tour-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink-border, #3B235A);
+  background: var(--accent-pink, #F2A2C6) !important;
+  color: #241738 !important;
+  font: 700 12px/1.3 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  box-shadow: 2px 2px 0 var(--shadow-hard, #3B235A);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .vivi-tour-trigger {
+  background: #F2A2C6 !important;
+  color: #241738 !important;
+  border-color: #241738 !important;
+  box-shadow: 2px 2px 0 #8F6ED1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivi-tour-actor,
+  .vivi-tour-actor.is-poked {
+    animation: none !important;
+  }
+  #tour-spotlight-hole,
+  .vivi-tour-ring,
+  .vivi-tour-mover,
+  .vivi-tour-flipper,
+  .vivi-tour-dialog {
+    transition-duration: 0.08s !important;
+  }
+}
